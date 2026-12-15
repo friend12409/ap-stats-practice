@@ -24,6 +24,23 @@ dialog{color:var(--ink);max-width:min(440px,calc(100% - 2rem));border:1px solid 
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:730px){.focus-card{align-items:flex-start;flex-direction:column}.focus-card button{width:100%}.layout{grid-template-columns:1fr}.rail{grid-row:2}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}.forms{grid-template-columns:1fr}.form-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:center}.form-card button{grid-column:2;grid-row:1/3}.form-card p{margin:.28rem 0 0}.exam-head .stats{white-space:normal}.hero{background-image:linear-gradient(90deg,#173864 3%,#17386466),linear-gradient(#d2e7ff1c 1px,transparent 1px),linear-gradient(90deg,#d2e7ff1c 1px,transparent 1px)}}
 @media(max-width:400px){.top-note{font-size:.8rem}.exam-head{align-items:flex-start}.grid{grid-template-columns:repeat(8,minmax(0,1fr))}.answer-tag{font-size:.72rem;white-space:normal}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.form-card .btn{padding-inline:.6rem}th,td{padding:.35rem}}
+
+.screenshot-import{margin-top:1.1rem;display:grid;gap:.75rem;max-width:38rem}
+.screenshot-import label{display:grid;gap:.25rem;font-weight:650}
+.screenshot-import input,.screenshot-import select{font:inherit;border:1px solid var(--strong);border-radius:8px;padding:.58rem .68rem;background:var(--paper);color:var(--ink);min-width:0}
+.screenshot-import .shot-order{overflow-wrap:anywhere;font-size:.9rem}
+.screenshot-import .import-status{color:#a12a25}
+.screenshot-import .import-status:empty{display:none}
+.screenshot-import button{justify-self:start}
+.focus-card a.btn{flex:none;text-decoration:none;display:inline-grid;place-items:center}
+.question-sheet{margin:.6rem 0 .8rem;border:1px solid var(--strong);border-radius:10px;background:var(--paper);overflow:hidden}
+.question-sheet img,.question-sheet iframe{display:block;width:100%;border:0}
+.question-sheet img{height:auto;object-fit:contain;background:#fff}
+.question-sheet iframe{min-height:460px;height:min(62vh,660px)}
+.sheet-footer{margin:0;padding:.65rem .85rem;border-top:1px solid var(--line);font-size:.9rem}
+.letter-answers{display:flex;gap:.55rem;flex-wrap:wrap;margin:.75rem 0}
+.letter-choice{width:3rem;min-height:3rem;display:grid;place-items:center;padding:0;font-weight:750;font-size:1.1rem}
+.media-panel .media-question-title{font-size:1rem}
 </style>
 </head>
 <body>
@@ -41,13 +58,204 @@ const forms = JSON.parse(document.querySelector('#exam-data').textContent);
 const main = document.querySelector('main');
 const dialog = document.querySelector('#confirmation');
 const announce = document.querySelector('#announce');
-const letters = ['A', 'B', 'C', 'D'];
+const letters = ['A', 'B', 'C', 'D', 'E'];
 const units = ['Exploring data and collecting data', 'Probability and distributions', 'Inference for one proportion'];
 const progressForms = ['P', 'P2', 'P3'];
 const storageKey = 'ap-stats-practice-2027-v1';
 const state = loadState();
+const screenshotSets = new Map();
+let displayedScreenshot;
+let screenshotDB;
+let screenshotLoad;
+let screenshotLoaded = false;
+let screenshotLoadError = false;
+// Official sample items stay in the College Board PDF. Only locations and answer letters are indexed.
+const collegeBoardPDF = 'https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf';
+const releasedPages = [[1,165],[2,165],[3,166],[4,167],[5,167],[6,168],[7,168],[8,169],[9,169],[10,169],[11,169],[12,170],[14,170]];
+const officialChoices = 'DBADCBDBCCADA';
+forms.O = releasedPages.map(([sourceNumber, sourcePage], index) => ({
+  sourceNumber, sourcePage, answer: letters.indexOf(officialChoices[index]), choices: letters.slice(0,4)
+}));
+
+function mediaForm(form) {
+  return form === 'O' || screenshotSets.has(form);
+}
+
+function mediaHasKey(form) {
+  return form === 'O' || Boolean(screenshotSets.get(form)?.key);
+}
+
+function screenshotDatabase() {
+  return screenshotDB ??= new Promise((resolve, reject) => {
+    const request = indexedDB.open('ap-stats-screenshots', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('sets', {keyPath:'id'});
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Screenshot storage is blocked.'));
+  });
+}
+
+async function screenshotStore(mode, operation) {
+  const db = await screenshotDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction('sets', mode);
+    const result = operation(transaction.objectStore('sets'));
+    transaction.oncomplete = () => resolve(result.result);
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+
+function registerScreenshotSet(item) {
+  screenshotSets.set(item.id, item);
+  forms[item.id] = item.images.map((image,index) => ({
+    image, choices: letters.slice(0,item.choiceCount), answer: item.key?.[index] ?? null
+  }));
+}
+
+function loadScreenshotSets() {
+  screenshotLoad ??= screenshotStore('readonly', store => store.getAll())
+    .then(items => items.forEach(registerScreenshotSet))
+    .catch(() => { screenshotLoadError = true; })
+    .finally(() => {
+      screenshotLoaded = true;
+      if (display.view === 'screenshots') route();
+    });
+}
+
+function sortedScreenshots(input) {
+  return Array.from(input.files).sort((a,b) => a.name.localeCompare(b.name, undefined, {numeric:true}));
+}
+
+function parseScreenshotKey(value, count, choiceCount) {
+  const entries = value.toUpperCase().replace(/[\s,]+/g,'');
+  if (!entries) return null;
+  if (entries.length !== count || [...entries].some(letter => !letters.slice(0,choiceCount).includes(letter))) {
+    throw new Error(`Enter one answer from A–${letters[choiceCount-1]} per image, or leave the key blank.`);
+  }
+  return [...entries].map(letter => letters.indexOf(letter));
+}
+
+async function importScreenshots(form) {
+  const notice = form.querySelector('.import-status');
+  const submit = form.querySelector('[type=submit]');
+  const choiceCount = Number(form.elements.choiceCount.value);
+  const files = sortedScreenshots(form.elements.screenshots);
+  submit.disabled = true;
+  try {
+    if (!files.length) throw new Error('Choose at least one screenshot.');
+    if (files.some(file => !/\.(png|jpe?g|webp|avif|gif|bmp)$/i.test(file.name)
+                       || (file.type && !/^image\/(png|jpeg|webp|avif|gif|bmp|x-ms-bmp)$/i.test(file.type)))) {
+      throw new Error('Choose PNG, JPEG, WebP, AVIF, GIF, or BMP screenshots.');
+    }
+    const item = {
+      id: 'S-' + crypto.randomUUID().toUpperCase(),
+      title: form.elements.setName.value.trim() || 'Screenshot practice',
+      choiceCount,
+      images: files.map(file => ({name:file.name, blob:file})),
+      key: parseScreenshotKey(form.elements.answerKey.value, files.length, choiceCount)
+    };
+    await screenshotStore('readwrite', store => store.add(item)).catch(() => {
+      throw new Error('Your browser could not save this set. Check your available storage.');
+    });
+    registerScreenshotSet(item);
+    if (location.hash === '#screenshots') location.hash = 'exam-' + item.id.toLowerCase();
+  } catch(error) {
+    notice.textContent = error.message;
+  } finally {
+    submit.disabled = false;
+  }
+}
+
+function renderScreenshotShelf() {
+  if (!screenshotLoaded) return '<section class="panel"><h1 tabindex="-1">Screenshot practice</h1><p role="status">Loading saved sets…</p></section>';
+  const sets = Array.from(screenshotSets.values()).reverse();
+  return `
+    <div class="exam-head"><div><a class="back" href="#home">All exams</a><h1 tabindex="-1">Screenshot practice</h1></div></div>
+    <section class="panel" aria-labelledby="import-title">
+      <h2 id="import-title">Add a screenshot set</h2>
+      <p>Choose one image per question. Images and answers stay in this browser.</p>
+      ${screenshotLoadError ? '<p role="alert">This browser is blocking screenshot storage. Open the site in a browser that allows local storage.</p>' : `
+      <form class="screenshot-import">
+        <label>Set name <input name="setName" placeholder="e.g. Unit 1 MCQs" maxlength="80"></label>
+        <label>Question screenshots <input type="file" name="screenshots" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp,.bmp" multiple required></label>
+        <p class="shot-order" aria-live="polite">Questions are ordered by filename. Use names like 01.png, 02.png, 03.png.</p>
+        <label>Answer buttons <select name="choiceCount"><option value="4">A–D</option><option value="5">A–E</option></select></label>
+        <label>Answer key (optional) <input name="answerKey" placeholder="e.g. A C B D"></label>
+        <p>Enter the key in filename order to get a score. Leave it blank to review your choices.</p>
+        <p class="import-status" role="alert"></p>
+        <button type="submit" class="btn primary">Start screenshot test</button>
+      </form>`}
+    </section>
+    ${sets.length ? `<section aria-labelledby="saved-screenshots"><h2 id="saved-screenshots" class="home-heading">Saved screenshot sets</h2>
+      <div class="forms">${sets.map(item => renderFormCard(item.id,item.title)).join('')}</div>
+    </section>` : ''}`;
+}
+
+function renderMediaPrompt(question) {
+  if (question.sourcePage) {
+    const address = collegeBoardPDF + '#page=' + question.sourcePage + '&view=FitH';
+    return `<div class="question-sheet"><iframe src="${address}" title="College Board AP Statistics PDF, question ${question.sourceNumber}"></iframe>
+      <p class="sheet-footer"><a href="${address}" target="_blank" rel="noopener noreferrer">Open official PDF to question ${question.sourceNumber}</a></p></div>`;
+  }
+  const address = activeScreenshot(question.image.blob);
+  return `<div class="question-sheet"><img src="${address}" alt="Question screenshot: ${escapeHtml(question.image.name)}">
+    <p class="sheet-footer"><a href="${address}" target="_blank" rel="noopener noreferrer">View full-size screenshot</a></p></div>`;
+}
+
+function activeScreenshot(blob) {
+  if (displayedScreenshot?.blob !== blob) {
+    if (displayedScreenshot) URL.revokeObjectURL(displayedScreenshot.url);
+    displayedScreenshot = {blob, url:URL.createObjectURL(blob)};
+  }
+  return displayedScreenshot.url;
+}
+
+function renderMediaAnswers(form, question, review) {
+  const answer = state[form].answers[state[form].index];
+  const graded = review && mediaHasKey(form);
+  return `<div class="letter-answers" role="radiogroup" aria-label="Choose an answer">${question.choices.map((letter,i) => {
+    const status = graded ? i === question.answer ? 'good' : i === answer ? 'wrong' : '' : '';
+    const label = (graded && i === question.answer ? ', correct answer' : '') + (review && i === answer ? ', your answer' : '');
+    return `<button class="choice letter-choice ${status}" data-choice="${i}" role="radio" aria-checked="${answer === i}"
+      aria-label="${letter}${label}" tabindex="${!review && (answer === i || (answer === null && i === 0)) ? 0 : -1}" ${review ? 'disabled' : ''}>${letter}</button>`;
+  }).join('')}</div>`;
+}
+
+function renderMediaQuestion(form, question, review) {
+  const attempt = state[form];
+  const answer = attempt.answers[attempt.index];
+  const graded = review && mediaHasKey(form);
+  const feedback = graded ? `Correct answer: ${letters[question.answer]}. Your answer: ${answer === null ? 'Unanswered' : letters[answer]}.`
+    : review ? `Your answer: ${answer === null ? 'Unanswered' : letters[answer]}.` : '';
+  return `<article class="panel media-panel">
+    <div class="q-meta"><span>Question ${attempt.index+1} of ${forms[form].length}</span>
+      ${review ? '' : `<button class="btn ${attempt.flags[attempt.index] ? 'flag-active' : ''}" data-command="flag" aria-pressed="${attempt.flags[attempt.index]}">${attempt.flags[attempt.index] ? 'Flagged' : 'Flag for review'}</button>`}</div>
+    <h2 id="question" class="question-title media-question-title" tabindex="-1">${question.sourceNumber ? `College Board question ${question.sourceNumber}` : escapeHtml(question.image.name)}</h2>
+    ${renderMediaPrompt(question)}
+    ${renderMediaAnswers(form,question,review)}
+    ${feedback ? `<div class="review-note"><p>${feedback}</p></div>` : ''}
+    ${renderQuestionNav(form,review)}
+  </article>`;
+}
+
+function renderMediaResults(form) {
+  const count = forms[form].length;
+  const answered = answeredCount(state[form]);
+  const graded = mediaHasKey(form);
+  const heading = graded ? 'Your score' : 'Your responses';
+  return `<section class="panel"><h2 class="results-heading" tabindex="-1">${heading}</h2>
+    <p class="lead-score">${graded ? getScore(form).total : answered}/${count}</p>
+    <p>${graded ? 'Correct' : 'Answered'} · ${count-answered} unanswered</p>
+    <div class="result-actions"><button class="btn primary" data-command="review">Review ${graded ? 'answers' : 'responses'}</button>
+      <button class="btn quiet" data-command="retake">Retake exam</button></div>
+  </section>`;
+}
+
 
 function formTitle(form) {
+  if (form === 'O') return 'Official College Board samples';
+  if (screenshotSets.has(form)) return screenshotSets.get(form).title;
   if (progressForms.includes(form)) return `Progress Check Practice Test ${progressForms.indexOf(form) + 1}`;
   return form === 'D' ? 'Final Focus Drill' : `Practice Exam ${form}`;
 }
@@ -101,20 +309,27 @@ function start(form) {
 }
 
 function route() {
-  const match = location.hash.match(/^#exam-([abcd]|p[23]?)$/);
-  if (!match) {
-    display = { view: 'home' };
-  } else {
-    const form = match[1].toUpperCase();
+  const match = location.hash.match(/^#exam-([abcdo]|p[23]?|s-[0-9a-f-]+)$/);
+  const form = match?.[1].toUpperCase();
+  if (form && Object.hasOwn(forms,form)) {
     if (!state[form]) start(form);
     display = { form, view: state[form].finished ? 'results' : 'question', filter: 'all' };
+  } else if (location.hash === '#screenshots' || form?.startsWith('S-')) {
+    display = { view: 'screenshots' };
+    if (!screenshotLoaded) loadScreenshotSets();
+  } else {
+    display = { view: 'home' };
   }
   render(true);
 }
 
 function render(focus = false) {
   const { form, view } = display;
-  main.innerHTML = view === 'home' ? renderHome() : renderExam(form, view);
+  if (displayedScreenshot && (view !== 'question' && view !== 'review' || !screenshotSets.has(form))) {
+    URL.revokeObjectURL(displayedScreenshot.url);
+    displayedScreenshot = null;
+  }
+  main.innerHTML = view === 'home' ? renderHome() : view === 'screenshots' ? renderScreenshotShelf() : renderExam(form, view);
   drawChart();
   updateClock();
   if (focus) {
@@ -125,14 +340,18 @@ function render(focus = false) {
 function formProgress(form) {
   const size = forms[form].length;
   const attempt = state[form];
-  if (attempt?.finished) return { status: `${getScore(form).total}/${size} correct`, action: 'View results' };
+  if (attempt?.finished) {
+    const status = mediaForm(form) && !mediaHasKey(form)
+      ? `${answeredCount(attempt)} of ${size} answered` : `${getScore(form).total}/${size} correct`;
+    return { status, action: 'View results' };
+  }
   if (attempt) return { status: `${answeredCount(attempt)} of ${size} answered`, action: 'Resume' };
   return { status: `${size} questions`, action: form === 'D' ? 'Start drill' : 'Start exam' };
 }
 
 function renderFormCard(form, title, label = title) {
   const { status, action } = formProgress(form);
-  return `<article class="form-card"><h3>${title}</h3><p>${status}</p><button class="btn primary" data-open="${form}" aria-label="${action} ${label}">${action}</button></article>`;
+  return `<article class="form-card"><h3>${escapeHtml(title)}</h3><p>${status}</p><button class="btn primary" data-open="${form}" aria-label="${action} ${escapeHtml(label)}">${action}</button></article>`;
 }
 
 function renderHome() {
@@ -142,6 +361,19 @@ function renderHome() {
       <p class="scope">Units 1 through 3.7.B</p>
       <h1 tabindex="-1">AP Statistics practice exams</h1>
       <p>Take full-length practice exams or the Progress Check practice tests. Get a score by unit and a worked explanation for every question.</p>
+    </section>
+    <section class="focus-card" aria-labelledby="official-title">
+      <div><h2 id="official-title">Official College Board samples</h2>
+        <p>Read 13 official multiple-choice questions for Units 1 through 3.7 directly in College Board’s Fall 2026 course PDF. Choose answers with A–D.</p>
+        ${state.O ? `<p>${formProgress('O').status}</p>` : ''}
+      </div>
+      <button class="btn primary" data-open="O">${formProgress('O').action}</button>
+    </section>
+    <section class="focus-card" aria-labelledby="screenshot-title">
+      <div><h2 id="screenshot-title">Screenshot practice</h2>
+        <p>Import question images for a private test with letter buttons.</p>
+      </div>
+      <a class="btn" href="#screenshots">Open screenshot practice</a>
     </section>
     <section aria-labelledby="progress-check-title">
       <h2 class="home-heading" id="progress-check-title">Progress Check Practice Tests</h2>
@@ -167,10 +399,12 @@ function renderHome() {
 function renderExam(form, view) {
   const attempt = state[form];
   const question = forms[form][attempt.index];
-  const html = view === 'results' ? renderResults(form) : renderQuestion(form, question, view === 'review');
+  const isMedia = mediaForm(form);
+  const html = view === 'results' ? (isMedia ? renderMediaResults(form) : renderResults(form))
+    : (isMedia ? renderMediaQuestion(form,question,view === 'review') : renderQuestion(form,question,view === 'review'));
   return `
     <div class="exam-head">
-      <div><a class="back" href="#home">All exams</a><h1 tabindex="-1">${formTitle(form)}</h1></div>
+      <div><a class="back" href="${screenshotSets.has(form) ? '#screenshots' : '#home'}">${screenshotSets.has(form) ? 'Screenshot sets' : 'All exams'}</a><h1 tabindex="-1">${escapeHtml(formTitle(form))}</h1></div>
       <p class="stats" id="clock" aria-label="Elapsed time"></p>
     </div>
     <div class="layout">${html}${renderRail(form,view)}</div>`;
@@ -202,30 +436,36 @@ function renderQuestion(form, question, review) {
         }).join('')}
       </div>
       ${review ? `<div class="review-note"><strong>Topic ${escapeHtml(question.topic)} · ${question.kind}</strong>${question.sourceCheck ? `<p>AP Classroom alignment: ${escapeHtml(question.sourceCheck)}</p>` : ''}<p>${escapeHtml(question.explanation)}</p></div>` : ''}
-      <div class="q-nav"><div class="first-actions">
+      ${renderQuestionNav(form,review)}
+    </article>`;
+}
+
+function renderQuestionNav(form, review) {
+  const answer = state[form].answers[state[form].index];
+  return `<div class="q-nav"><div class="first-actions">
         <button class="btn" data-command="previous"${neighbor(form,-1) === null ? ' disabled' : ''}>Previous</button>
         ${!review && answer !== null ? '<button class="btn quiet clear" data-command="clear">Clear answer</button>' : ''}
         ${review ? '<button class="btn quiet" data-command="results">Score summary</button>' : ''}
-      </div>${neighbor(form,1) !== null ? '<button class="btn primary" data-command="next">Next question</button>' : review ? '' : '<button class="btn primary" data-command="submit">Submit exam</button>'}</div>
-    </article>`;
+      </div>${neighbor(form,1) !== null ? '<button class="btn primary" data-command="next">Next question</button>' : review ? '' : '<button class="btn primary" data-command="submit">Submit exam</button>'}</div>`;
 }
 
 function renderRail(form, view) {
   const attempt = state[form];
   const count = answeredCount(attempt);
   const finished = Boolean(attempt.finished);
+  const scored = finished && (!mediaForm(form) || mediaHasKey(form));
   const size = forms[form].length;
   return `<aside class="rail" aria-labelledby="navigator">
     <h2 id="navigator">Question navigator</h2>
-    <p>${finished ? `${getScore(form).total} of ${size} correct` : `${count} of ${size} answered`}</p>
-    <progress class="progress" value="${finished ? getScore(form).total : count}" max="${size}" aria-label="${finished ? 'Correct answers' : 'Questions answered'}"></progress>
+    <p>${scored ? `${getScore(form).total} of ${size} correct` : `${count} of ${size} answered`}</p>
+    <progress class="progress" value="${scored ? getScore(form).total : count}" max="${size}" aria-label="${scored ? 'Correct answers' : 'Questions answered'}"></progress>
     <nav class="grid" aria-label="Jump to a question">${attempt.answers.map((answer, i) => {
       const current = view !== 'results' && i === attempt.index;
-      const category = finished ? answer === forms[form][i].answer ? 'correct' : 'incorrect' : answer !== null ? 'answered' : '';
+      const category = scored ? answer === forms[form][i].answer ? 'correct' : 'incorrect' : answer !== null ? 'answered' : '';
       const label = answer === null ? 'unanswered' : category;
       return `<button class="jump ${category} ${attempt.flags[i] ? 'flagged' : ''}" data-jump="${i}" ${current ? 'aria-current="true"' : ''} aria-label="Question ${i+1}, ${label}${attempt.flags[i] ? ', flagged' : ''}">${i+1}</button>`;
     }).join('')}</nav>
-    ${!finished ? '<button class="btn primary rail-submit" data-command="submit">Submit exam</button><p class="rail-tip">Blue numbers are answered. A gold corner marks a flag.</p>' : '<p class="rail-tip">Red marks incorrect or unanswered questions.</p>'}
+    ${!finished ? '<button class="btn primary rail-submit" data-command="submit">Submit exam</button><p class="rail-tip">Blue numbers are answered. A gold corner marks a flag.</p>' : scored ? '<p class="rail-tip">Red marks incorrect or unanswered questions.</p>' : ''}
   </aside>`;
 }
 
@@ -351,9 +591,13 @@ function getScore(form) {
   const score = { total: 0, conceptual: 0, calculation: 0, unanswered: 0, byUnit: [0,0,0] };
   forms[form].forEach((question, index) => {
     const answer = state[form].answers[index];
-    if (answer === null) score.unanswered++;
+    if (answer === null) {
+      score.unanswered++;
+      return;
+    }
     if (answer !== question.answer) return;
     score.total++;
+    if (mediaForm(form)) return;
     score[question.kind.toLowerCase()]++;
     score.byUnit[unitIndex(question)]++;
   });
@@ -402,7 +646,14 @@ function setAnswer(index) {
   const attempt = state[display.form];
   attempt.answers[attempt.index] = index;
   save();
-  render();
+  const form = display.form;
+  if (mediaForm(form) && main.querySelector('.letter-answers')) {
+    main.querySelector('.letter-answers').outerHTML = renderMediaAnswers(form,forms[form][attempt.index],false);
+    main.querySelector('.rail').outerHTML = renderRail(form,display.view);
+    main.querySelector('.q-nav').outerHTML = renderQuestionNav(form,false);
+  } else {
+    render();
+  }
   main.querySelector(index === null ? '[data-choice="0"]' : `[data-choice="${index}"]`)?.focus();
   announce.textContent = index === null ? 'Answer cleared.' : `Option ${letters[index]} selected.`;
 }
@@ -449,7 +700,8 @@ main.addEventListener('click', event => {
   } else if (action === 'submit' && !attempt.finished) {
     const size = forms[form].length;
     const left = size - answeredCount(attempt);
-    const message = left ? `You have ${left} unanswered ${left === 1 ? 'question' : 'questions'}. Submit to see your score and explanations.` : `You answered all ${size} questions. Submit to see your score and explanations.`;
+    const destination = mediaForm(form) ? (mediaHasKey(form) ? 'your score and answers' : 'your saved responses') : 'your score and explanations';
+    const message = left ? `You have ${left} unanswered ${left === 1 ? 'question' : 'questions'}. Submit to see ${destination}.` : `You answered all ${size} questions. Submit to see ${destination}.`;
     confirmAction('Submit exam?',message,'Submit exam',() => {
       attempt.finished = Date.now();
       save();
@@ -480,7 +732,22 @@ main.addEventListener('keydown', event => {
   const step = movement[event.key];
   if (step === undefined) return;
   event.preventDefault();
-  setAnswer((Number(choice.dataset.choice) + step + 4) % 4);
+  const size = forms[display.form][state[display.form].index].choices.length;
+  setAnswer((Number(choice.dataset.choice) + step + size) % size);
+});
+
+main.addEventListener('submit', event => {
+  if (!event.target.matches('.screenshot-import')) return;
+  event.preventDefault();
+  importScreenshots(event.target);
+});
+
+main.addEventListener('change', event => {
+  if (event.target.name !== 'screenshots') return;
+  const files = sortedScreenshots(event.target);
+  event.target.form.querySelector('.shot-order').textContent = files.length
+    ? `Question order: ${files.map(file => file.name).join(', ')}`
+    : 'Questions are ordered by filename. Use names like 01.png, 02.png, 03.png.';
 });
 
 document.querySelector('.skip').addEventListener('click', event => {
