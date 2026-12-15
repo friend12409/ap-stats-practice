@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Three practice exams and a targeted Final Focus Drill for the revised 2026–27 course, Units 1 through 3.7.B.">
+<meta name="color-scheme" content="light">
+<title>AP Statistics Practice Exams</title>
+<style>
+:root{--ink:#14253a;--sub:#485c73;--bg:#f3f7fb;--paper:#fff;--line:#d7e2ef;--strong:#aabed6;--blue:#194fa9;--blue-dark:#143d82;--blue-pale:#e9f1ff;--green:#195940;--green-bg:#e9f7ef;--red:#903f37;--red-bg:#fcefeb;--gold:#81570b;--gold-bg:#fff1ca;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:100%;color:var(--ink);background:var(--bg);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;line-height:1.5}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.52}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #276ac8;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.16}h1{letter-spacing:-.052em;font-weight:760}p{color:var(--sub)}a{color:var(--blue);text-underline-offset:.19em}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--paper);padding:.5rem .8rem;z-index:5}.skip:focus{top:.5rem}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.top{max-width:1170px;padding:.85rem clamp(1rem,4vw,2.75rem);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{color:var(--ink);text-decoration:none;font-weight:720;display:flex;align-items:center;gap:.64rem;white-space:nowrap}.mark{width:27px;height:24px;display:flex;align-items:flex-end;gap:3px;padding:3px 4px 4px;border-bottom:1px solid var(--blue);border-radius:3px;background:var(--blue-pale)}.mark i{width:4px;background:var(--blue);height:40%}.mark i:nth-child(2){height:75%}.mark i:nth-child(3){height:100%}.mark i:nth-child(4){height:54%}.top-note{color:var(--sub);font-size:.9rem;text-align:right}
+main{max-width:1170px;margin:0 auto;padding:clamp(1.2rem,4vw,2.75rem);min-height:76vh}
+.hero{padding:clamp(1.25rem,4.8vw,3.2rem);border-radius:18px;background-color:#173864;color:white;background-image:linear-gradient(90deg,#173864 40%,transparent),linear-gradient(#d2e7ff1c 1px,transparent 1px),linear-gradient(90deg,#d2e7ff1c 1px,transparent 1px);background-size:auto,30px 30px,30px 30px;background-position:center,0 0,0 0;border:1px solid #16365d;position:relative;overflow:hidden}.hero h1{font-size:clamp(2.75rem,7vw,5.2rem);max-width:13ch}.hero p{color:#e2eeff;max-width:55ch;margin:.9rem 0 0;font-size:clamp(1rem,2.3vw,1.13rem)}.hero .scope{margin:0 0 .75rem;color:#cbdefb;font-size:.92rem;font-weight:650}
+.focus-card{display:flex;justify-content:space-between;align-items:center;gap:1.1rem;margin:1.05rem 0 0;padding:1.2rem;border:1px solid #aabed6;border-radius:14px;background:#e9f1ff}.focus-card h2{font-size:1.3rem;letter-spacing:-.025em}.focus-card p{margin-top:.32rem;max-width:68ch}.focus-card button{flex:none}.home-heading{margin:2.25rem 0 .3rem;font-size:clamp(1.4rem,4vw,1.85rem);letter-spacing:-.025em}.home-info{margin:0 0 1rem}.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.form-card,.panel,.rail{background:var(--paper);border:1px solid var(--line);border-radius:14px}.form-card{padding:1.2rem}.form-card h3{font-size:1.2rem}.form-card p{margin:.5rem 0 1rem;min-height:1.5em}.form-card button{width:100%}.legal-note{margin:1.5rem 0 0;font-size:.92rem}
+.btn{appearance:none;min-height:44px;border-radius:8px;border:1px solid var(--strong);padding:.55rem .9rem;color:var(--ink);background:var(--paper);font-weight:650;line-height:1.25}.btn:hover:not(:disabled){background:var(--blue-pale);border-color:#7da0cd}.primary{background:var(--blue);border-color:var(--blue);color:white}.primary:hover:not(:disabled){background:var(--blue-dark);border-color:var(--blue-dark)}.quiet{background:transparent;border-color:transparent;color:var(--blue)}.quiet:hover:not(:disabled){border-color:var(--line)}.flag-active{color:var(--gold);background:var(--gold-bg);border-color:#c8a44d}
+.exam-head{display:flex;gap:1rem;align-items:flex-end;justify-content:space-between;margin:0 0 1rem}.exam-head h1{font-size:clamp(1.95rem,5.8vw,3.2rem);margin:.25rem 0}.exam-head .back{display:inline-block;font-size:.95rem}.exam-head .stats{font-variant-numeric:tabular-nums;font-size:.95rem;text-align:right;white-space:nowrap;margin-bottom:.36rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,265px);gap:1rem;align-items:start}.panel{padding:clamp(1rem,3.4vw,1.85rem)}.q-meta{display:flex;align-items:center;justify-content:space-between;gap:.7rem;color:var(--blue);font-weight:690;font-size:.95rem}.panel h2{font-size:clamp(1.2rem,2.9vw,1.52rem);max-width:62ch;margin:1rem 0 1.1rem;line-height:1.35;letter-spacing:-.017em}.question-title:focus{outline:none}.choices{display:grid;gap:.55rem;margin:0;padding:0;list-style:none}.choice{width:100%;min-height:48px;display:flex;align-items:center;gap:.76rem;text-align:left;border:1px solid var(--line);border-radius:9px;padding:.57rem .7rem;background:var(--paper);color:var(--ink);font-size:1rem;line-height:1.38}.choice:hover{border-color:#8bb0e2;background:#f6f9ff}.choice[aria-checked=true]{border-color:var(--blue);background:var(--blue-pale);box-shadow:inset 0 0 0 1px var(--blue)}.choice[disabled]{opacity:1;color:var(--ink)}.choice[disabled]:hover{background:var(--paper);border-color:var(--line)}.choice.good,.choice.good[disabled]:hover{background:var(--green-bg);border-color:#6cab8b;box-shadow:none}.choice.wrong,.choice.wrong[disabled]:hover{background:var(--red-bg);border-color:#cf958f;box-shadow:none}.letter{height:28px;width:28px;border-radius:5px;background:#edf1f7;display:grid;place-items:center;flex:none;font-weight:720;color:var(--blue-dark)}.good .letter{color:var(--green);background:#d4eede}.wrong .letter{color:var(--red);background:#f7dcd7}.choice-text{flex:1}.answer-tag{font-size:.81rem;font-weight:700;margin-left:auto;white-space:nowrap}.good .answer-tag{color:var(--green)}.wrong .answer-tag{color:var(--red)}
+.q-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;border-top:1px solid var(--line);margin-top:1.15rem;padding-top:.9rem}.q-nav .first-actions{display:flex;flex-wrap:wrap;gap:.25rem}.q-nav .clear{font-size:.92rem}
+.rail{padding:1rem}.rail h2{font-size:1.06rem}.rail p{font-size:.92rem;margin:.35rem 0 .75rem}.progress{width:100%;height:7px;border:0;appearance:none;color:var(--blue);background:#e4edf8;border-radius:7px;overflow:hidden;display:block;margin:.7rem 0 .9rem}.progress::-webkit-progress-bar{background:#e4edf8}.progress::-webkit-progress-value{background:var(--blue)}.progress::-moz-progress-bar{background:var(--blue)}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.jump{font-size:.9rem;font-weight:670;min-height:34px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);padding:.1rem;position:relative}.jump:hover{border-color:var(--blue)}.jump.answered{background:var(--blue-pale);border-color:#aac3e6;color:var(--blue-dark)}.jump[aria-current=true]{outline:2px solid var(--blue);outline-offset:1px;z-index:1}.jump.flagged:after{content:"";width:5px;height:5px;border-radius:1px;background:#a87208;position:absolute;top:2px;right:2px}.jump.correct{background:var(--green-bg);border-color:#9ecbb1;color:var(--green)}.jump.incorrect{background:var(--red-bg);border-color:#d7a6a0;color:var(--red)}.rail-submit{margin-top:1rem;width:100%}.rail .rail-tip{margin:.7rem 0 0;font-size:.82rem}
+figure{margin:0 0 1.1rem;background:#f5f9ff;border:1px solid var(--line);border-radius:9px;padding:.55rem .8rem;max-width:100%;overflow:auto}figcaption,caption{font-weight:670;color:var(--blue-dark);text-align:left;margin:0 0 .33rem;font-size:.95rem}canvas{display:block;width:100%;max-width:490px;height:auto}.graph-details{margin:.2rem 0 0;font-size:.86rem;color:var(--sub)}summary{cursor:pointer}table{border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums}th,td{padding:.42rem .52rem;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}tfoot tr:last-child>* ,tbody tr:last-child>*{border-bottom:0}thead th{color:var(--blue-dark);background:var(--blue-pale)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0}.score{padding:.72rem .78rem;background:var(--blue-pale);border-radius:8px;color:var(--blue-dark)}.score strong{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}.score span{font-size:.9rem}.lead-score{font-size:clamp(2.6rem,9vw,4.25rem);letter-spacing:-.06em;color:var(--blue-dark);font-weight:760;line-height:1.1;margin:.65rem 0}.results-heading{font-weight:750;font-size:1.28rem}.result-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.95rem 0 0}.review-note{margin:.9rem 0 0;padding:.7rem .8rem;border-left:3px solid var(--blue);background:var(--blue-pale);border-radius:0 6px 6px 0}.review-note strong{color:var(--blue-dark)}.review-note p{margin:.32rem 0 0;color:var(--ink)}.review-filter{margin:.8rem 0;display:flex;gap:.5rem;flex-wrap:wrap}.review-filter button[aria-pressed=true]{background:var(--blue-pale);color:var(--blue-dark);border-color:var(--blue)}
+dialog{color:var(--ink);max-width:min(440px,calc(100% - 2rem));border:1px solid var(--strong);border-radius:14px;padding:1.25rem;background:var(--paper);box-shadow:0 12px 35px #152e5940}dialog h2{font-size:1.3rem}dialog p{margin:.65rem 0 1rem}dialog::backdrop{background:#102c51a8}.dialog-actions{display:flex;justify-content:flex-end;gap:.55rem;flex-wrap:wrap}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:730px){.focus-card{align-items:flex-start;flex-direction:column}.focus-card button{width:100%}.layout{grid-template-columns:1fr}.rail{grid-row:2}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}.forms{grid-template-columns:1fr}.form-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:center}.form-card button{grid-column:2;grid-row:1/3}.form-card p{margin:.28rem 0 0}.exam-head .stats{white-space:normal}.hero{background-image:linear-gradient(90deg,#173864 3%,#17386466),linear-gradient(#d2e7ff1c 1px,transparent 1px),linear-gradient(90deg,#d2e7ff1c 1px,transparent 1px)}}
+@media(max-width:400px){.top-note{font-size:.8rem}.exam-head{align-items:flex-start}.grid{grid-template-columns:repeat(8,minmax(0,1fr))}.answer-tag{font-size:.72rem;white-space:normal}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.form-card .btn{padding-inline:.6rem}th,td{padding:.35rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="top"><a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AP Statistics</a><span class="top-note">Revised 2026–27 course</span></div></header>
+<main id="content" tabindex="-1"></main>
+<div class="visually-hidden" id="announce" role="status" aria-live="polite"></div>
+<dialog id="confirmation" aria-labelledby="confirm-title"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="dialog-actions"><button class="btn" value="cancel" autofocus>Cancel</button><button class="btn primary" value="accept" id="confirm-action"></button></div></form></dialog>
+<noscript><p>Enable JavaScript to take the practice exams.</p></noscript>
+<script id="exam-data" type="application/json">{"A":[{"topic":"1.1","kind":"Conceptual","prompt":"Which question requires a statistical investigation about students at Ridgeview High?","choices":["What is the posted address of Ridgeview High?","How many minutes are in one hour?","What date does Ridgeview High open this year?","How long do Ridgeview High students typically spend commuting to school?"],"answer":3,"explanation":"Commute times vary across students, so the question requires collecting and summarizing data from a defined group."},{"topic":"1.2","kind":"Conceptual","prompt":"A bike-share company records each customer’s numeric bike ID, ride duration, and number of stops. Which statement is correct?","choices":["Bike ID is quantitative because it contains digits.","The number of stops is quantitative continuous.","Ride duration is categorical when it is rounded to the nearest minute.","Ride duration is quantitative continuous."],"answer":3,"explanation":"Duration is measured on a continuum. Stops are discrete counts, and an ID is a category label."},{"topic":"1.5","kind":"Calculation","prompt":"The dotplot shows how many orders were packed during each of 18 shifts. In how many shifts were at least 16 orders packed?","choices":["13","9","4","5"],"answer":1,"explanation":"At least 16 includes 16: count 4 + 2 + 2 + 1 = 9. The answer 5 counts only values strictly above 16.","figure":{"kind":"dot","label":"Orders packed per shift","values":[13,14,15,16,17,18,19],"counts":[2,3,4,4,2,2,1]}},{"topic":"1.6","kind":"Conceptual","prompt":"Most delivery times cluster between 12 and 25 minutes, with a few extending from 35 to 80 minutes. Which summary is best for the typical time and spread?","choices":["Mean and IQR, because the mean is resistant to extremes.","Median and IQR, because the distribution has a long right tail.","Mean and SD, because the distribution is approximately symmetric.","Median and range, because both are resistant to extremes."],"answer":1,"explanation":"The long tail extends toward larger values. The median and IQR are resistant to those extreme delivery times."},{"topic":"1.7","kind":"Calculation","prompt":"A set of repair times has Q1 = 12 minutes and Q3 = 20 minutes. Which observed value is flagged as an outlier by the 1.5 × IQR rule?","choices":["1","33","20","32"],"answer":1,"explanation":"IQR = 8. The fences are 0 and 32. Only 33 is strictly outside the fences."},{"topic":"1.8","kind":"Conceptual","prompt":"The boxplots show two groups’ scores on the same quiz. Which statement is supported?","choices":["Group A has the higher median, and Group B has the larger IQR.","Group B has the higher median and the larger IQR.","Group A has the higher median and the larger IQR.","Group B has the higher median, and Group A has the larger IQR."],"answer":3,"explanation":"Medians are 14 for A and 18 for B. A’s middle 50% spans 10–20 (IQR 10), while B’s spans 16–22 (IQR 6).","figure":{"kind":"box","label":"Quiz score","groups":[[6,10,14,20,26],[10,16,18,22,28]]}},{"topic":"1.9","kind":"Calculation","prompt":"Inez scored 81 on a quiz with mean 75 and SD 4, and 88 on a quiz with mean 80 and SD 8. On which quiz was her standardized performance higher?","choices":["The second quiz, with z = 2.00 versus z = 1.50.","The first quiz, with z = 1.50 versus z = 1.00.","The second quiz, with z = 1.00 versus z = 0.75.","The two quizzes, both with z = 1.00."],"answer":1,"explanation":"First z = (81 − 75)/4 = 1.50. Second z = (88 − 80)/8 = 1.00. Higher z means higher relative standing."},{"topic":"1.11","kind":"Conceptual","prompt":"A school randomly selects 20 students from each grade and surveys them. Which sampling design did it use?","choices":["Cluster random sampling.","A simple random sample of the entire school.","Stratified random sampling.","A voluntary-response sample."],"answer":2,"explanation":"Each grade is represented, and students are randomly chosen within every grade."},{"topic":"1.12","kind":"Conceptual","prompt":"A district emails a randomly selected set of families. Families unhappy with bus service reply much more often than satisfied families. What is the main concern?","choices":["Nonresponse bias, because participation among selected families depends on satisfaction.","Response bias, because the randomization caused families to misreport satisfaction.","Undercoverage, because unhappy families were excluded from the list.","Voluntary-response bias, because the district posted an open invitation to everyone."],"answer":0,"explanation":"This sample began with selected families. Differential participation among invitees is nonresponse and could overstate dissatisfaction."},{"topic":"1.7","kind":"Calculation","prompt":"Five shifts averaged 18 completed repairs each. A sixth shift recorded 30 completed repairs. What is the new mean?","choices":["20","19","22","24"],"answer":0,"explanation":"The original total is 5(18) = 90. The updated mean is (90 + 30)/6 = 20."},{"topic":"2.2","kind":"Calculation","prompt":"Use the shuttle table for Questions 11–13. Among riders who boarded in the evening, what proportion paid with a card?","choices":["0.40","0.375","0.30","0.15"],"answer":2,"explanation":"The evening total is 80. Of those riders, 24 used a card, giving 24/80 = 0.30.","figure":{"kind":"table","label":"Shuttle riders","rows":[["Boarding time","Card","Cash","Total"],["Morning","48","32","80"],["Evening","24","56","80"],["Total","72","88","160"]]}},{"topic":"2.2","kind":"Conceptual","prompt":"Use the shuttle table. Which comparison directly checks whether payment method is associated with boarding time?","choices":["Compare the grand total paying by card with the grand total paying by cash.","Compare the grand total with the morning total.","Compare the morning fraction with the evening fraction, ignoring payment method.","Compare the fraction paying by card among morning riders with the fraction paying by card among evening riders."],"answer":3,"explanation":"To assess association, compare the same payment category across the two boarding-time groups. The rates here are 60% and 30%.","figure":{"kind":"table","label":"Shuttle riders","rows":[["Boarding time","Card","Cash","Total"],["Morning","48","32","80"],["Evening","24","56","80"],["Total","72","88","160"]]}},{"topic":"2.7","kind":"Conceptual","prompt":"Use the shuttle table. Let A be boarding in the morning and B be paying by card. How are A and B related for a randomly selected rider?","choices":["They overlap and are independent.","They are mutually exclusive and independent.","They overlap and are dependent.","They are mutually exclusive and dependent."],"answer":2,"explanation":"48 riders satisfy both. P(B given A) = 48/80 = 0.60, which differs from P(B) = 72/160 = 0.45.","figure":{"kind":"table","label":"Shuttle riders","rows":[["Boarding time","Card","Cash","Total"],["Morning","48","32","80"],["Evening","24","56","80"],["Total","72","88","160"]]}},{"topic":"2.3","kind":"Conceptual","prompt":"A seed sprouts with probability 0.30. A student wants to simulate the number that sprout out of 8 independent seeds. What should one trial do?","choices":["Generate one digit 0–9 and use that outcome for all 8 seeds.","Generate 8 distinct digits without replacement and count 0, 1, or 2 as a sprout.","Generate 8 independent digits 0–9, count 0, 1, or 2 as a sprout, and record the count.","Generate 8 independent digits and count 0, 1, 2, or 3 as a sprout."],"answer":2,"explanation":"Three of ten equally likely digits give 0.30, and drawing independently preserves the model across the 8 seeds."},{"topic":"2.7","kind":"Calculation","prompt":"At a fair, P(A) = 0.55 for visiting the art booth, P(B) = 0.30 for visiting the book booth, and P(A and B) = 0.18. What is P(A or B)?","choices":["0.67","0.85","0.49","0.18"],"answer":0,"explanation":"Add the event probabilities and subtract the overlap once: 0.55 + 0.30 − 0.18 = 0.67."},{"topic":"2.8","kind":"Conceptual","prompt":"A proposed probability distribution for X gives P(X = 0) = 0.25, P(X = 1) = 0.50, and P(X = 2) = 0.35. Why is the model invalid?","choices":["The value with probability 0.50 must be the mean.","A discrete variable cannot take the value 0.","The probabilities total more than 1.","The probabilities must all be equal."],"answer":2,"explanation":"The probabilities sum to 1.10. A distribution for an exhaustive set of outcomes must sum to 1."},{"topic":"2.9","kind":"Calculation","prompt":"The numbers of support calls received in a five-minute window are 0, 1, and 2, with probabilities 0.20, 0.50, and 0.30. What is the expected number of calls per window?","choices":["1.00","1.50","1.10","0.80"],"answer":2,"explanation":"Weight each count by its probability: 0(0.20) + 1(0.50) + 2(0.30) = 1.10."},{"topic":"2.10","kind":"Conceptual","prompt":"A warehouse chooses 12 devices without replacement from a shipment of 20 devices, exactly 5 of which are defective. Why is the number of defective devices selected not binomial?","choices":["The number of trials is random.","The trials are dependent because each selection changes what remains.","The outcome on each trial has more than two categories.","A count of defective devices can never be binomial."],"answer":1,"explanation":"With a large fraction of the shipment selected without replacement, the exact chance of a defect changes with earlier outcomes."},{"topic":"2.11","kind":"Calculation","prompt":"Package weights are approximately normal with μ = 500 g and σ = 20 g. About what proportion of packages weigh more than 530 g?","choices":["0.9332","0.0668","0.1587","0.1336"],"answer":1,"explanation":"z = (530 − 500)/20 = 1.50. The upper-tail standard normal area is about 0.0668."},{"topic":"2.12","kind":"Conceptual","prompt":"Individual service times are strongly right-skewed. A manager plots the means from many independent random samples of 150 service times. What is expected?","choices":["The individual service times become approximately normal.","Taking more samples guarantees all the sample means equal the population mean.","The distribution of sample means has the same spread as the individual times.","The distribution of sample means is approximately normal even though individual times are skewed."],"answer":3,"explanation":"The CLT describes the distribution of means for sufficiently large samples. It leaves the distribution of individual times as it was."},{"topic":"3.1","kind":"Conceptual","prompt":"What makes an estimator of a population proportion unbiased?","choices":["Its sampling distribution has standard deviation 0.","Every sample estimate equals the true population proportion.","The mean of its sampling distribution equals the true population proportion.","Its sampling distribution is symmetric around 0.50 for every population."],"answer":2,"explanation":"Unbiasedness is about the estimator’s long-run center. Individual sample estimates can differ."},{"topic":"3.2","kind":"Calculation","prompt":"In a large customer population, 36% use autopay. What is the approximate SD of the sample proportion using autopay in an SRS of 144 customers?","choices":["0.040","0.230","0.004","0.016"],"answer":0,"explanation":"SD(p̂) = √[0.36(0.64)/144] = √0.0016 = 0.040."},{"topic":"3.2","kind":"Conceptual","prompt":"A researcher increases the random sample size from 100 to 400 while sampling from the same large population. What happens to the center and SD of the sampling distribution of p̂?","choices":["The center doubles, and the SD is halved.","The center stays at p, and the SD is quartered.","The center stays at p, and the SD doubles.","The center stays at p, and the SD is halved."],"answer":3,"explanation":"The center is p at either sample size. SD scales as 1/√n, so quadrupling n halves it."},{"topic":"3.3","kind":"Calculation","prompt":"In an SRS of 200 out of 5,000 households, 120 have a home water filter. Which is the approximate 95% one-proportion z interval?","choices":["0.532 to 0.668","0.496 to 0.704","0.565 to 0.635","0.575 to 0.625"],"answer":0,"explanation":"p̂ = 0.60 and SE ≈ 0.03464. The 95% margin is 1.96(0.03464) ≈ 0.0679."},{"topic":"3.4","kind":"Conceptual","prompt":"A 95% confidence interval for the proportion of town residents who use the public library is (0.42, 0.50). Which statement interprets the confidence level?","choices":["There is a 95% probability that the fixed town proportion now lies between 0.42 and 0.50.","About 95% of future sample proportions must lie in this particular interval.","The calculated interval contains 95% of town residents.","About 95% of intervals made by this method from repeated random samples of the same size would capture the true proportion."],"answer":3,"explanation":"The confidence level describes long-run coverage of the interval procedure under its conditions."},{"topic":"3.5","kind":"Conceptual","prompt":"Last year 40% of riders bought a monthly pass. A planner wants to learn whether the current population proportion differs from 40%. Which hypotheses are appropriate?","choices":["H₀: p = 0.40 and Hₐ: p ≠ 0.40.","H₀: p̂ = 0.40 and Hₐ: p̂ ≠ 0.40.","H₀: p = 0.40 and Hₐ: p > 0.40.","H₀: p ≠ 0.40 and Hₐ: p = 0.40."],"answer":0,"explanation":"Hypotheses concern the current population proportion p. “Differs” gives a two-sided alternative."},{"topic":"3.3","kind":"Calculation","prompt":"A one-proportion z interval has endpoints 0.43 and 0.57. What are the point estimate and margin of error?","choices":["0.50 and 0.07","0.50 and 0.14","0.57 and 0.14","0.43 and 0.07"],"answer":0,"explanation":"The midpoint is (0.43 + 0.57)/2 = 0.50. The half-width is (0.57 − 0.43)/2 = 0.07."},{"topic":"3.6","kind":"Conceptual","prompt":"For a test of whether fewer than 30% of riders pay cash, the p-value is 0.04. What does it mean?","choices":["There is a 0.04 probability that fewer than 30% of riders pay cash.","If 30% of all riders pay cash, the chance of a sample proportion this low or lower is about 0.04.","There is a 0.04 probability that exactly 30% of all riders pay cash.","Exactly 4% of the sampled riders paid cash."],"answer":1,"explanation":"Condition on p = 0.30 and count outcomes at least as low as the observed result, in the direction of Hₐ."},{"topic":"3.7.A","kind":"Calculation","prompt":"In a large population, 93 of 150 randomly sampled commuters prefer later trains. For H₀: p = 0.55 versus Hₐ: p > 0.55, which z and p-value are closest?","choices":["z = 1.72, p-value = 0.042","z = 1.72, p-value = 0.958","z = 1.72, p-value = 0.084","z = 1.77, p-value = 0.038"],"answer":0,"explanation":"p̂ = 0.62. Use null SE √[0.55(0.45)/150] ≈ 0.04062. Then z ≈ 1.72 and the right-tail area is ≈ 0.042."},{"topic":"3.7.B","kind":"Conceptual","prompt":"A two-sided test about a city’s 62% approval benchmark gives p-value 0.083. Which statement is correct?","choices":["The sample approval proportion is 0.083.","There is convincing evidence the approval proportion differs from 0.62 at α = 0.10, but insufficient evidence at α = 0.05.","The approval proportion is proven to be 0.62 at α = 0.05.","There is convincing evidence at α = 0.05, but insufficient evidence at α = 0.10."],"answer":1,"explanation":"The same p-value falls below 0.10 and above 0.05. The evidence statement follows the two-sided alternative."}],"B":[{"topic":"1.10","kind":"Conceptual","prompt":"A transit agency wants to estimate the commute time of all its weekday bus riders. It records one commute from each of 250 randomly selected weekday riders. What is the sample?","choices":["The 250 weekday riders whose commute times were recorded.","The true average commute time of weekday bus riders.","All weekday riders served by the agency.","All weekday commutes that occurred on the survey day."],"answer":0,"explanation":"The sample is the set of individuals observed. The target population is all of the agency’s weekday bus riders."},{"topic":"1.3","kind":"Calculation","prompt":"A school records the preferred tutoring format of 180 students. Of these, 72 prefer small groups and 45 prefer one-on-one sessions. What percentage prefers either of those two choices, assuming each student chose one format?","choices":["35%","40%","25%","65%"],"answer":3,"explanation":"The categories have no overlap. The relative frequency is (72 + 45)/180 = 0.65."},{"topic":"1.5","kind":"Calculation","prompt":"The dotplot shows the numbers of baskets made per practice round. In what fraction of rounds did the player make at most 3 baskets?","choices":["10/16","5/16","6/16","3/16"],"answer":0,"explanation":"Include counts at 1, 2, and 3. There are 2 + 3 + 5 = 10 such rounds out of 16.","figure":{"kind":"dot","label":"Baskets made in one round","values":[1,2,3,4,5],"counts":[2,3,5,4,2]}},{"topic":"1.6","kind":"Conceptual","prompt":"One student adds a very large wait time to a roughly symmetric set of 40 wait times. Which statistic would generally be most affected?","choices":["Mean.","Interquartile range.","First quartile.","Median."],"answer":0,"explanation":"The outlying value contributes its full magnitude to the sum used by the mean. Rank-based measures are resistant."},{"topic":"1.7","kind":"Calculation","prompt":"The population mean indoor temperature is 20°C with SD 2°C. Convert using F = 32 + 1.8C. What are the mean and SD in °F?","choices":["Mean 68 and SD 35.6.","Mean 68 and SD 3.6.","Mean 52 and SD 2.","Mean 36 and SD 3.6."],"answer":1,"explanation":"The mean follows the full transformation, 32 + 1.8(20) = 68. SD scales only by 1.8."},{"topic":"1.8","kind":"Conceptual","prompt":"A library has two samples of visit lengths. Both boxplots have identical whisker endpoints, quartiles, and median. What can still differ?","choices":["The means and the number of peaks in the distributions.","The medians.","The ranges shown by the whiskers.","The interquartile ranges."],"answer":0,"explanation":"Boxplots summarize selected ranks and endpoints. They do not tell how values are arranged inside each quarter, so means and modality can differ."},{"topic":"1.11","kind":"Conceptual","prompt":"A researcher randomly chooses 5 of 40 classrooms and interviews every student in each chosen classroom. Which method is used?","choices":["Stratified random sampling.","Systematic random sampling.","Cluster random sampling.","Simple random sampling of students."],"answer":2,"explanation":"Classrooms are natural clusters. The researcher chooses some entire clusters and surveys everyone in them."},{"topic":"1.12","kind":"Conceptual","prompt":"A city uses a landline directory as its sampling frame for a survey of all households. Many households only have mobile phones. What is the most direct source of bias?","choices":["Nonresponse, because mobile-only households were selected but refused.","Voluntary-response bias, because there is an open online sign-up.","Response bias, because respondents intentionally misreport.","Undercoverage, because mobile-only households cannot be selected."],"answer":3,"explanation":"The frame omits part of the target population. Those households have no selection chance."},{"topic":"1.13","kind":"Conceptual","prompt":"A coach recruits 30 volunteers and randomly assigns each to either a usual warm-up or a new warm-up. What can random assignment justify if the differences are convincing?","choices":["A causal conclusion for the study participants, with limited population generalization.","Exact generalization to all athletes, with no causal conclusion.","Neither causation nor a comparison, because volunteers were used.","Both causation and generalization to all athletes automatically."],"answer":0,"explanation":"Random assignment supports cause and effect for the study participants. A volunteer sample limits population generalization."},{"topic":"1.9","kind":"Calculation","prompt":"Two makerspaces measured project completion time. In A, a 42-minute project is compared to mean 50 and SD 4. In B, a 46-minute project is compared to mean 52 and SD 6. Which project was faster relative to its group?","choices":["B, because its z-score is +1.","A, because its z-score is +2.","A, because −2 is farther below its group mean than −1.","B, because −1 is larger than −2."],"answer":2,"explanation":"The standardized times are −2 and −1. For time, the lower z-score corresponds to relatively faster completion."},{"topic":"2.4","kind":"Conceptual","prompt":"A fair die has landed on 6 three times in a row. Which statement correctly uses long-run probability?","choices":["Every block of six future rolls will include exactly one 6.","The next roll is more likely to be a 6 because the die is on a streak.","The chance of a 6 on the next roll is still 1/6, and the long-run fraction tends to 1/6.","The next roll is less likely to be a 6 so the overall fraction can catch up."],"answer":2,"explanation":"Independent rolls retain the same probability. Long-run stability does not force a correction on the next roll."},{"topic":"2.6","kind":"Calculation","prompt":"Use the ticket table for Questions 12–14. Given that a customer bought a web ticket, what is the probability that the purchase was for an evening show?","choices":["0.500","0.375","0.625","0.750"],"answer":2,"explanation":"The web column contains 80 purchases. Of those, 50 were for evening shows, so 50/80 = 0.625.","figure":{"kind":"table","label":"Ticket purchases","rows":[["Show","Web","Box office","Total"],["Matinee","30","30","60"],["Evening","50","10","60"],["Total","80","40","120"]]}},{"topic":"2.1","kind":"Conceptual","prompt":"Use the ticket table. Which display best compares how customers bought tickets within each show time?","choices":["A single bar graph of the two show totals, ignoring purchase method.","A 100% segmented bar for each show time, split by purchase method.","One histogram of purchase methods with bins labeled web and box office.","One boxplot per show time for the two purchase categories."],"answer":1,"explanation":"A segmented bar per show compares the conditional purchase-method distributions. Equal bar lengths make within-show proportions visible.","figure":{"kind":"table","label":"Ticket purchases","rows":[["Show","Web","Box office","Total"],["Matinee","30","30","60"],["Evening","50","10","60"],["Total","80","40","120"]]}},{"topic":"2.5","kind":"Conceptual","prompt":"Use the ticket table. Which pair of events is mutually exclusive for one randomly selected purchase?","choices":["Buying an evening ticket and buying at the box office.","Buying at the box office and buying a matinee ticket.","Buying a web ticket and buying an evening ticket.","Buying a matinee ticket and buying an evening ticket."],"answer":3,"explanation":"Each transaction is classified under one show time. Every other listed pair has at least one purchase in its overlapping cell.","figure":{"kind":"table","label":"Ticket purchases","rows":[["Show","Web","Box office","Total"],["Matinee","30","30","60"],["Evening","50","10","60"],["Total","80","40","120"]]}},{"topic":"2.3","kind":"Calculation","prompt":"In 400 simulation runs, a statistic was exactly 7 in 19 runs and greater than 7 in 24 runs. What estimated probability corresponds to a statistic of at least 7?","choices":["0.0600","0.1075","0.0475","0.8925"],"answer":1,"explanation":"At least 7 includes exactly 7. Combine the outcomes: (19 + 24)/400 = 0.1075."},{"topic":"2.9","kind":"Conceptual","prompt":"A sweepstakes prize X has mean $12 and SD $5. A sponsor doubles each prize and adds $3. What happens to the center and spread?","choices":["The mean becomes $24, and the SD becomes $10.","The mean becomes $27, and the SD becomes $10.","The mean becomes $27, and the SD becomes $13.","The mean becomes $27, and the SD becomes $5."],"answer":1,"explanation":"Multiply the mean and SD by 2. The added $3 shifts the mean by $3 without changing spread."},{"topic":"2.10","kind":"Calculation","prompt":"Each of 8 independent website visits results in a purchase with probability 0.20. What is the probability of at least one purchase?","choices":["0.1678","0.8322","0.3355","0.2000"],"answer":1,"explanation":"Use the complement: 1 − P(no purchases) = 1 − 0.8⁸ ≈ 0.8322."},{"topic":"2.10","kind":"Conceptual","prompt":"A factory independently tests 50 bulbs. Each is defective with probability 0.03. Which random variable is binomial?","choices":["The average lifetime in hours of the 50 bulbs.","The number of defective bulbs among the 50 tested.","The number tested until the first defect appears.","The percentage of the 50 bulbs that are defective, expressed on a 0–100 scale."],"answer":1,"explanation":"A binomial random variable counts successes in a fixed number of independent trials with the same success probability."},{"topic":"2.11","kind":"Calculation","prompt":"Exam scores are modeled by a normal distribution with mean 70 and SD 10. What score is closest to the 90th percentile?","choices":["86.5","79.0","57.2","82.8"],"answer":3,"explanation":"The z-score with area 0.90 to the left is about 1.282. Convert back: 70 + 10(1.282) ≈ 82.8."},{"topic":"2.12","kind":"Conceptual","prompt":"In an experiment, scores were recorded for treatment and control groups. To generate the randomization distribution for the difference in means under no treatment effect, what should be repeated?","choices":["Resample only the highest scores from each original group.","Repeat the original group means and plot the unchanged difference.","Draw a new random sample from the city and recalculate its mean.","Shuffle the existing treatment labels while retaining group sizes, then recalculate the mean difference."],"answer":3,"explanation":"Reassigning labels while keeping outcomes and group sizes fixed mimics chance allocation under no effect."},{"topic":"3.1","kind":"Conceptual","prompt":"Estimator A is centered on p and is tightly spread. Estimator B is also centered on p but is more widely spread, for the same sample size. Which is preferred and why?","choices":["A, because both are unbiased and A has less sampling variability.","B, because wider spread makes it more likely to be close to p.","B, because tight spread is evidence of bias.","A, because less spread proves that every estimate equals p."],"answer":0,"explanation":"When both estimators have the same correct center, the one with less spread tends to land closer to the parameter."},{"topic":"3.2","kind":"Calculation","prompt":"A school system has 8% of students in dual enrollment. For what minimum n are both expected counts at least 10 for a normal approximation to p̂?","choices":["120","150","109","125"],"answer":3,"explanation":"Require n(0.08) ≥ 10 and n(0.92) ≥ 10. The first condition is more restrictive and gives n ≥ 125."},{"topic":"3.3","kind":"Conceptual","prompt":"An SRS of 100 from a large population has 8 successes. A researcher wants a one-proportion z interval. Which statement about the large-counts condition is correct?","choices":["It passes because there are 92 failures.","It fails because the sample contains only 8 successes.","It passes because the sample size exceeds 30.","It should be checked using a hypothesized p₀ instead of the actual counts."],"answer":1,"explanation":"An interval uses observed counts x and n − x. Both must be at least 10."},{"topic":"3.3","kind":"Calculation","prompt":"Among 400 randomly sampled customers from a large retailer, 100 selected paper receipts. Which is the approximate 90% confidence interval for p?","choices":["0.168 to 0.332","0.228 to 0.272","0.214 to 0.286","0.208 to 0.292"],"answer":2,"explanation":"p̂ = 0.25, SE = √[0.25(0.75)/400] ≈ 0.02165, and z* ≈ 1.645. Margin ≈ 0.0356."},{"topic":"3.4","kind":"Conceptual","prompt":"The same data are used to construct a 90% and a 99% one-proportion z interval. How do they compare?","choices":["The 99% interval is narrower, and both have the same midpoint.","The 99% interval has the same midpoint and width.","The 99% interval is wider, and both have the same midpoint.","The 99% interval has a larger midpoint and the same width."],"answer":2,"explanation":"Both center at p̂. The 99% interval uses a larger critical value, so the margin of error increases."},{"topic":"3.4","kind":"Calculation","prompt":"At the same confidence level and planning value of p, increasing the sample size from 225 to 900 changes a planned margin of error of 0.064 to approximately what?","choices":["0.048","0.016","0.128","0.032"],"answer":3,"explanation":"The margin scales as 1/√n. The sample is four times as large, so the margin is one-half as large."},{"topic":"3.5","kind":"Conceptual","prompt":"From a large population, 100 people are randomly selected, and 12 have used a service. Can a one-proportion z test of H₀: p = 0.08 satisfy the large-counts condition?","choices":["No, because the expected number of successes under H₀ is 8.","No, because the observed proportion exceeds 0.08.","Yes, because the expected number of failures is 92.","Yes, because the observed counts are 12 and 88."],"answer":0,"explanation":"For a test, check np₀ and n(1 − p₀). The expected success count is 100(0.08) = 8."},{"topic":"3.6","kind":"Conceptual","prompt":"For H₀: p = 0.50 against Hₐ: p ≠ 0.50, a sample proportion of 0.57 is observed. Which simulations under H₀ count toward the estimated p-value?","choices":["Only simulated proportions exactly equal to 0.57.","Only simulated proportions at least 0.57.","Simulated proportions at least 0.57 or at most 0.43.","Simulated proportions between 0.43 and 0.57."],"answer":2,"explanation":"The observed distance from 0.50 is 0.07. Both tails at least that far from 0.50 count."},{"topic":"3.7.A","kind":"Calculation","prompt":"A test for Hₐ: p \u003c 0.70 yields z = −2.12. What is the approximate p-value?","choices":["0.983","0.017","0.966","0.034"],"answer":1,"explanation":"Use the left tail because the alternative says “less than.” P(Z ≤ −2.12) ≈ 0.017."},{"topic":"3.7.B","kind":"Conceptual","prompt":"A test for whether a park’s approval rating exceeds 70% has p-value 0.076 at α = 0.05. Which conclusion is appropriate?","choices":["There is insufficient evidence that more than 70% of the park’s visitors approve.","There is sufficient evidence that 70% or fewer of the visitors approve.","Exactly 70% of the park’s visitors approve.","There is sufficient evidence that more than 70% of the park’s visitors approve."],"answer":0,"explanation":"Because 0.076 > 0.05, fail to reject H₀. State the lack of evidence for the greater-than alternative in context."}],"C":[{"topic":"1.1","kind":"Conceptual","prompt":"An aquarium director asks, “Do weekend visitors typically spend longer in the coral exhibit than weekday visitors?” Which data best answer the question?","choices":["Time spent in the exhibit for sampled visitors, labeled by weekday or weekend visit.","The combined number of weekday and weekend visitors, with no times recorded.","The aquarium’s opening times on weekdays and weekends.","The names of the coral species on display."],"answer":0,"explanation":"The question compares a quantitative outcome across two groups. Record a time and a group label for each sampled visitor."},{"topic":"1.4","kind":"Conceptual","prompt":"A grocery store records the payment method used for 900 transactions. Which graph best displays the distribution of this variable?","choices":["A bar graph with one bar per payment method.","A boxplot of payment methods.","A histogram with equal-width payment bins.","A dotplot with dollar values on its number line."],"answer":0,"explanation":"Payment method is categorical. A bar graph can display counts or proportions for its categories."},{"topic":"1.5","kind":"Calculation","prompt":"The dotplot shows the number of volunteers who attended each event. What percentage of events had at least 8 volunteers?","choices":["25%","40%","35%","60%"],"answer":3,"explanation":"The counts for 8, 9, and 10 are 5, 4, and 3, for 12 out of 20. Excluding 8 would give only 7 out of 20.","figure":{"kind":"dot","label":"Volunteers per event","values":[5,6,7,8,9,10],"counts":[1,2,5,5,4,3]}},{"topic":"1.6","kind":"Conceptual","prompt":"The equal-width histogram shows delivery distances. Which description best fits the shape?","choices":["Unimodal and skewed left.","Approximately uniform.","Unimodal and skewed right.","Bimodal and approximately symmetric."],"answer":2,"explanation":"The frequencies peak early, and the thinner tail extends toward longer distances.","figure":{"kind":"hist","label":"Delivery distance (km)","values":[0,2,4,6,8,10,12],"counts":[10,18,8,4,2,1]}},{"topic":"1.7","kind":"Calculation","prompt":"A gardener measures seven seedlings and records heights (cm) of 4, 5, 7, 9, 11, 14, and 20. Using the median-of-halves convention with the overall median excluded, what is the IQR?","choices":["16 cm","9 cm","5 cm","14 cm"],"answer":1,"explanation":"The lower half is 4, 5, 7, so Q1 = 5. The upper half is 11, 14, 20, so Q3 = 14. IQR = 9 cm."},{"topic":"1.9","kind":"Calculation","prompt":"A sample of phone repair costs has mean $85 and SD $10. A shop charges every customer a flat $6 extra. What are the new mean and SD?","choices":["Mean $79 and SD $10.","Mean $91 and SD $16.","Mean $85 and SD $16.","Mean $91 and SD $10."],"answer":3,"explanation":"Adding a constant shifts the mean by $6. Each value’s distance from the new mean stays the same."},{"topic":"1.11","kind":"Conceptual","prompt":"A librarian chooses a random starting position among the first 20 entries in a patron list, then selects every 20th entry. Which design best describes this sample?","choices":["Stratified random sampling.","Simple random sampling.","Cluster random sampling.","Systematic random sampling."],"answer":3,"explanation":"The random start followed by a fixed interval identifies systematic sampling. Only certain evenly spaced samples are possible."},{"topic":"1.12","kind":"Conceptual","prompt":"An interviewer asks, “Don’t you agree the new bus service is much better?” What is the most likely problem?","choices":["Undercoverage from excluding riders without cars.","Nonresponse from a low reply rate.","Response bias from leading wording.","Sampling variability from repeatedly drawing random samples."],"answer":2,"explanation":"A leading question can shift the answers given by people who do respond."},{"topic":"1.13","kind":"Conceptual","prompt":"Researchers compare two plant foods. Plants vary in species, and species is believed to affect growth. Which design best uses blocking?","choices":["Give the new food to the largest plants of every species.","Randomly assign each entire species to just one food.","Group plants by species, then randomly assign both foods within each species.","Grow all treatment plants in sunlight and all control plants in shade."],"answer":2,"explanation":"Within-species randomization compares treatments among plants with a similar baseline characteristic."},{"topic":"1.8","kind":"Calculation","prompt":"Two teams’ five-number summaries for obstacle-course times (s) are A: (22, 29, 35, 45, 54) and B: (24, 34, 37, 42, 66). How much larger is Team A’s IQR than Team B’s?","choices":["2 s","8 s","10 s","16 s"],"answer":1,"explanation":"A has IQR 45 − 29 = 16 s. B has IQR 42 − 34 = 8 s. The difference is 8 s."},{"topic":"2.1","kind":"Conceptual","prompt":"A school wants to see whether grade level and lunch choice are associated. Which comparison would answer the question?","choices":["Compare the number of students in each grade after ignoring lunch choice.","Compare the distribution of lunch choices separately within each grade.","Compare the list of lunch-choice names across grades.","Compare the grand totals for the different lunch choices."],"answer":1,"explanation":"An association shows up when the conditional lunch-choice proportions differ between grades."},{"topic":"2.6","kind":"Calculation","prompt":"A clinic reports that 35% of visits are urgent and 20% of visits are both urgent and booked online. Among urgent visits, what fraction are booked online?","choices":["7/20","7/4","4/7","1/5"],"answer":2,"explanation":"P(online given urgent) = 0.20/0.35 = 4/7. The denominator comes from the condition."},{"topic":"2.7","kind":"Conceptual","prompt":"Two events each have positive probability, and they cannot occur together. Which statement follows?","choices":["They are independent because their probabilities add to 1.","They are dependent because their overlap probability is zero while the product of their probabilities is positive.","They are independent because they never affect each other.","There is insufficient information to decide whether they are independent."],"answer":1,"explanation":"Independence requires P(A and B) = P(A)P(B). Here the two sides of that equation differ."},{"topic":"2.3","kind":"Conceptual","prompt":"A simulation estimates a rare-event probability by running 50 trials. The team repeats the same simulation with 5,000 trials. What is the main expected advantage?","choices":["The simulated proportion should generally fluctuate less from run to run.","The rare event’s true probability becomes larger.","The size of the individual samples within each trial automatically grows.","The simulated proportion will be exactly the true probability."],"answer":0,"explanation":"More repetitions stabilize the simulated relative frequency. The setup and true probability stay the same."},{"topic":"2.9","kind":"Calculation","prompt":"A random variable X takes values 0, 2, and 4 with probabilities 0.25, 0.50, and 0.25. What is its standard deviation?","choices":["√2","2","1","√8"],"answer":0,"explanation":"The mean is 2. The weighted squared deviations give 4(0.25) + 0(0.50) + 4(0.25) = 2. Take the square root."},{"topic":"2.10","kind":"Calculation","prompt":"Use the charging-station model for Questions 16–18. Twelve independent drivers each use a charging station with probability 0.25. Let X be the number who use it. What is P(X = 3)?","choices":["0.3868","0.0156","0.7420","0.2581"],"answer":3,"explanation":"Use C(12,3)(0.25)³(0.75)⁹ ≈ 0.2581."},{"topic":"2.9","kind":"Conceptual","prompt":"Use the charging-station model. The expected value of X is 3. What does this mean?","choices":["Each group of 12 will have exactly 3 users.","Exactly 3 drivers are more likely than all other counts combined.","An individual driver has a probability of 3 of using the station.","Across many groups of 12 generated the same way, the average number who use the station approaches 3."],"answer":3,"explanation":"An expected count represents a long-run average over repetitions."},{"topic":"2.10","kind":"Conceptual","prompt":"Use the charging-station model. Suppose drivers travel together and their decisions strongly influence one another. Which requirement for modeling X as binomial is directly threatened?","choices":["Independence of trials.","A fixed number of trials.","A binary outcome per driver.","Counting how many drivers use the station."],"answer":0,"explanation":"One driver’s outcome helps predict another’s. The number of drivers and the possible outcomes per driver can stay the same."},{"topic":"2.11","kind":"Calculation","prompt":"Recharge times are approximately normal with μ = 40 minutes and σ = 5 minutes. About what fraction finish between 35 and 50 minutes?","choices":["0.6827","0.1359","0.9772","0.8186"],"answer":3,"explanation":"The z-scores are −1 and 2. Subtract left-tail areas: Φ(2) − Φ(−1) ≈ 0.97725 − 0.15866 = 0.81859."},{"topic":"2.12","kind":"Conceptual","prompt":"Two teams simulate the sampling distribution of the mean with the same population and sample size. One draws 500 samples and the other draws 5,000. What changes in the second simulation?","choices":["Its histogram should approximate the same sampling distribution more smoothly.","The population distribution becomes more symmetric.","The theoretical standard deviation shrinks by a factor of 10.","The theoretical mean of the sampling distribution increases."],"answer":0,"explanation":"The number of repetitions affects the fidelity of the simulation. The underlying sampling distribution is determined by the population and sample size."},{"topic":"3.1","kind":"Conceptual","prompt":"A depot has 4,000 shipments. Investigators randomly sample 200, and 32 are late. Which description identifies the statistic and parameter?","choices":["The statistic is the true proportion of all 4,000 shipments. The parameter is 32/200.","The statistic is 32/4,000. The parameter is 32/200.","The statistic is 32/200. The parameter is the true proportion of all 4,000 shipments that are late.","The statistic is 4,000. The parameter is 200."],"answer":2,"explanation":"A statistic comes from the sample. A parameter describes the population, even if its value is unknown."},{"topic":"3.2","kind":"Calculation","prompt":"A large population has p = 0.20. For random samples of size 400, approximately what is P(p̂ > 0.24)?","choices":["0.1587","0.9772","0.0228","0.0455"],"answer":2,"explanation":"The sampling SD is √[0.20(0.80)/400] = 0.02. The z-score is 2 and the upper area is about 0.0228."},{"topic":"3.2","kind":"Conceptual","prompt":"A statistician samples 150 members without replacement from 900 registered members. Why does the usual 10% check fail?","choices":["The sample is smaller than the population, so the proportion must be biased.","The sample is more than 10% of the population, so treating draws as approximately independent needs justification.","The sample size is at least 30, so no check is needed.","The sample has more than 10 observations, so the population cannot be normal."],"answer":1,"explanation":"10% of 900 is 90. A sample of 150 is too large a fraction for the usual approximate-independence rule."},{"topic":"3.3","kind":"Calculation","prompt":"In an SRS of 256 residents out of 8,000, 128 support a change. Which is the approximate 99% one-proportion z interval?","choices":["0.4195 to 0.5805","0.4486 to 0.5514","0.4688 to 0.5313","0.4388 to 0.5613"],"answer":0,"explanation":"p̂ = 0.50, SE = 0.03125, and z* ≈ 2.576 for 99%. The margin is about 0.0805."},{"topic":"3.4","kind":"Conceptual","prompt":"A 95% confidence interval for the proportion of pool members who favor longer weekend hours is (0.52, 0.65). Which claim does the interval support?","choices":["The true proportion is necessarily the interval midpoint.","More than half of all pool members favor longer weekend hours.","Every random sample of the same size will report a majority.","Exactly 60% of all pool members favor longer weekend hours."],"answer":1,"explanation":"The plausible values throughout the interval exceed 0.50. A value in the interval, such as 0.60, remains possible without being established exactly."},{"topic":"3.5","kind":"Conceptual","prompt":"A city wants to determine whether its proportion of residents who use buses exceeds a historical 25%. Which procedure fits?","choices":["A one-sample z test for two population proportions.","A one-sample z test for a population proportion, using Hₐ: p > 0.25.","A one-sample z test with Hₐ: p \u003c 0.25.","A one-proportion z interval to test whether the sample proportion equals 0.25."],"answer":1,"explanation":"The outcome is a yes/no response in one population, and the research question calls for a right-tailed test against a fixed benchmark."},{"topic":"3.6","kind":"Conceptual","prompt":"Two studies test the same null and alternative hypotheses using the same valid model. Their p-values are 0.11 and 0.021. Which statement is correct?","choices":["The study with p-value 0.021 proves the alternative true.","The two studies provide the same evidence because they use the same null hypothesis.","The study with p-value 0.11 provides stronger evidence against the null.","The study with p-value 0.021 provides stronger evidence against the null."],"answer":3,"explanation":"Smaller p-values signal outcomes that are more unusual under the same null model, in the relevant tail or tails."},{"topic":"3.7.A","kind":"Calculation","prompt":"Use the permit study for Questions 28–30. From a large population, an SRS of 100 applicants includes 40 who applied online. Test H₀: p = 0.50 versus Hₐ: p ≠ 0.50. What is z?","choices":["+2.00","−2.04","−2.00","−0.20"],"answer":2,"explanation":"p̂ = 0.40 and null SE = √[0.50(0.50)/100] = 0.05. The statistic is (0.40 − 0.50)/0.05 = −2."},{"topic":"3.7.A","kind":"Calculation","prompt":"Use the permit study. What is the approximate p-value for the two-sided test?","choices":["0.0228","0.0455","0.9772","0.9545"],"answer":1,"explanation":"Both tails count, so the p-value is 2Φ(−2) ≈ 0.0455."},{"topic":"3.7.B","kind":"Conceptual","prompt":"Use the permit study. Which is the strongest valid conclusion at α = 0.05?","choices":["There is convincing statistical evidence that the population proportion of applicants who apply online differs from 0.50.","The test proves that exactly 40% of the population applies online.","The p-value is the probability that the null benchmark of 0.50 is true.","There is insufficient evidence that the population proportion differs from 0.50."],"answer":0,"explanation":"The p-value is below 0.05, so reject H₀ and state evidence in the direction of the two-sided alternative."}],"D":[{"topic":"1.6","kind":"Conceptual","prompt":"The histogram shows wait times at a community clinic. Which statement best describes the distribution?","choices":["The distribution is right-skewed, and the mean is likely less than the median.","The distribution is right-skewed, and the mean is likely greater than the median.","The distribution is roughly symmetric because many waits are short.","The distribution is left-skewed, and the mean is likely less than the median."],"answer":1,"explanation":"The tail extends toward longer waits. Those relatively large values pull the mean toward the right tail. “Likely” matters because the mean–median relationship is a common pattern.","figure":{"kind":"hist","label":"Wait time in minutes (vertical axis shows frequency)","values":[0,2,4,6,8,10,12],"counts":[17,14,8,6,4,2]}},{"topic":"1.7","kind":"Calculation","prompt":"Four delivery times were 3, 4, 5, and 6 minutes. A fifth delivery took 27 minutes. By how much do the mean and median change?","choices":["The mean increases by 4.5 minutes, and the median increases by 0.5 minute.","The mean increases by 0.5 minute, and the median increases by 4.5 minutes.","The mean increases by 4.5 minutes, and the median stays the same.","Both increase by 4.5 minutes."],"answer":0,"explanation":"The mean changes from 18/4 = 4.5 to 45/5 = 9. The median changes from (4 + 5)/2 = 4.5 to 5."},{"topic":"1.12","kind":"Conceptual","prompt":"A city wants to estimate support for a new park among all adult residents. It randomly selects 800 adults from a directory of listed landlines. Of those, 680 respond. Which group identifies the coverage problem?","choices":["The 680 adults who responded.","Adult residents without a listed landline.","The 120 selected adults who did not respond.","The adults listed in the directory who were eligible but not randomly selected."],"answer":1,"explanation":"People without a listing had no chance to be selected. The 120 selected adults who did not reply are the separate issue of potential nonresponse bias."},{"topic":"1.12","kind":"Conceptual","prompt":"A librarian emails a survey to a random sample from a complete list of library cardholders. Weekly visitors are much more likely to answer. What threatens generalization from the responses to all cardholders?","choices":["Response bias because a leading question changed what respondents reported.","Potential nonresponse bias because response rates vary with visit frequency.","Undercoverage because all infrequent visitors were excluded from the list.","A voluntary-response sample because an open link was posted for everyone."],"answer":1,"explanation":"Everyone in the target group was eligible to be selected. Unequal response among selected cardholders can overrepresent frequent users."},{"topic":"3.1","kind":"Calculation","prompt":"In the city park survey, 408 of the 680 respondents support the park. The researchers selected 800 people in all. Which statement is correct?","choices":["The observed statistic for park support is 0.60, and the target parameter is the proportion of all adult city residents who support the park.","The observed statistic for park support is 0.51, and the target parameter is the proportion of all adult city residents who support the park.","The observed statistic for park support is 0.85, and the parameter is the proportion of adult city residents who responded.","0.60 is the population parameter because the respondents were selected from a random sample."],"answer":0,"explanation":"The support rate among respondents is 408/680 = 0.60. The response rate is 680/800 = 0.85. The target parameter concerns all adult residents, including people without listed numbers or who did not reply."},{"topic":"1.13","kind":"Conceptual","prompt":"A teacher recruits 48 student volunteers and randomly assigns them to two study methods. The difference in scores is convincing. Which conclusion has the strongest support?","choices":["The assigned method can explain a difference for the participating students. Generalization to all students is limited.","The results generalize to the school because a group of volunteers is equivalent to a random sample.","The result generalizes to all students because the study methods were randomly assigned.","The result only shows association because the volunteers chose their study methods."],"answer":0,"explanation":"Random assignment supports cause and effect for the study participants. Random selection from a defined population would support generalization to that population."},{"topic":"2.4","kind":"Conceptual","prompt":"An independently operated button flashes blue with probability 0.30 on each press. Over many thousands of presses, what should happen?","choices":["The machine must flash blue exactly three times in each consecutive group of ten.","The proportion of blue flashes tends toward 0.30, while the next individual flash remains uncertain.","The sequence eventually becomes predictable because probability settles down.","When blue has been absent for five presses, its probability on the next press exceeds 0.30."],"answer":1,"explanation":"The law of large numbers describes the long-run relative frequency. Independent trials keep the same chance on each press."},{"topic":"2.10","kind":"Conceptual","prompt":"A bakery independently takes one muffin from each of eight batches. Four batches have a 10% chance of producing an underweight selection. The other four have a 20% chance. Which binomial condition fails for the total number of underweight selections?","choices":["The probability of success is constant across trials.","The number of trials is fixed.","Each selected muffin is classified into one of two outcomes.","The trials are independent."],"answer":0,"explanation":"The trial count is fixed at eight, the outcomes are binary, and selections are independent. The success probabilities differ between batches."},{"topic":"2.10","kind":"Calculation","prompt":"Each of five independent deliveries arrives early with probability 0.30. What is the probability that exactly two arrive early?","choices":["0.6913","0.3602","0.3087","0.03087"],"answer":2,"explanation":"Use C(5,2)(0.30)²(0.70)³ = 0.3087. The coefficient counts the possible positions of the two early deliveries."},{"topic":"2.10","kind":"Calculation","prompt":"For five independent deliveries with an early-arrival chance of 0.30 each, what is the probability that at least one arrives early?","choices":["0.1681","0.4718","0.3000","0.8319"],"answer":3,"explanation":"Use 1 − P(none) = 1 − (0.70)⁵ = 0.83193. “At least one” includes one, two, three, four, or five early arrivals."},{"topic":"2.10","kind":"Calculation","prompt":"A factory independently checks 80 seals. Each has probability 0.20 of failing. What are the mean and SD of the number of failed seals?","choices":["Mean 16 seals and SD about 12.8 seals.","Mean 0.20 seal and SD about 3.58 seals.","Mean 16 seals and SD about 3.58 seals.","Mean 16 seals and SD about 0.045 seal."],"answer":2,"explanation":"For the count X, the mean is 80(0.20) = 16 and the SD is √[80(0.20)(0.80)] ≈ 3.58. The 0.045 value is the approximate SD of the sample proportion."},{"topic":"3.2","kind":"Conceptual","prompt":"Two large counties each use an SRS of 1,000 adults to estimate the proportion who support a new recycling program. The two true proportions are unknown. What can be concluded about the sampling SDs of their sample proportions?","choices":["The county with the smaller observed support proportion must have the larger sampling SD.","The county with the larger population must have the larger sampling SD.","They must be equal because their sample sizes match.","Their order cannot be determined from the given information."],"answer":3,"explanation":"Both sampling SDs use the same n, but each numerator is p(1 − p) using that county’s true p. Equal n alone does not determine the comparison."},{"topic":"3.2","kind":"Conceptual","prompt":"Two very large populations have true success proportions of 0.20 and 0.80. An SRS of 400 is taken from each. How do the sampling distributions of p̂ compare?","choices":["The distribution centered at 0.20 has a larger sampling SD.","The distribution centered at 0.80 has a larger sampling SD.","They have different centers and the same sampling SD.","They have the same center and the same sampling SD."],"answer":2,"explanation":"The centers are the true proportions. The products 0.20(0.80) and 0.80(0.20) are equal, and both use the same n."},{"topic":"3.2","kind":"Calculation","prompt":"The sampling SD of p̂ is 0.040 for random samples of size 150 from a very large population. What is the sampling SD for samples of size 600 from that same population?","choices":["0.010","0.080","0.040","0.020"],"answer":3,"explanation":"The true p stays fixed. The SD is proportional to 1/√n. Quadrupling n doubles the denominator, so 0.040/2 = 0.020."},{"topic":"3.5","kind":"Conceptual","prompt":"An SRS of 100 adults from a large population finds 12 supporters. A researcher wants a one-proportion z interval and a one-proportion z test of H₀: p = 0.06. Which passes the large-counts check?","choices":["Only the test passes.","Only the interval passes.","Both pass because 12 supporters were observed.","Neither passes because 6 successes were expected under H₀."],"answer":1,"explanation":"For the interval use the observed 12 and 88. For the test use the null expected counts of 6 and 94. Both counts must be at least 10 for each individual procedure."},{"topic":"3.3","kind":"Conceptual","prompt":"A researcher takes an SRS without replacement of 120 members from a club with 800 members. There are 45 successes and 75 failures in the sample. Which condition is the concern for a one-proportion z interval?","choices":["Both conditions pass because the sample was randomly selected.","Large counts fail because the success and failure counts are unequal.","Large counts fail because 120 is more than 10% of 800.","The 10% condition fails, so the usual approximate-independence justification is missing."],"answer":3,"explanation":"The maximum sample size under the 10% condition is 80. The observed counts of 45 and 75 both exceed 10, so large counts pass."},{"topic":"3.3","kind":"Calculation","prompt":"Out of 250 randomly selected residents in a city of 30,000 people, 100 support adding a bus route. Which is the approximate 95% one-proportion z interval for support?","choices":["0.339 to 0.461","0.349 to 0.451","0.369 to 0.431","0.400 to 0.600"],"answer":0,"explanation":"The estimate is 0.40, and SE = √[0.40(0.60)/250] ≈ 0.03098. The margin is 1.96(0.03098) ≈ 0.0607."},{"topic":"3.7.A","kind":"Calculation","prompt":"A random sample of 100 from a large population has 39 successes. Test H₀: p = 0.50 against Hₐ: p ≠ 0.50. Which pair gives the approximate z-statistic and p-value?","choices":["z = −2.20 and p-value = 0.9861","z = −2.20 and p-value = 0.0139","z = −2.20 and p-value = 0.0278","z = −2.26 and p-value = 0.0238"],"answer":2,"explanation":"Use the null standard error 0.05, so z = (0.39 − 0.50)/0.05 = −2.20. The two-sided alternative gives 2P(Z ≤ −2.20) ≈ 0.0278."},{"topic":"3.7.A","kind":"Conceptual","prompt":"A test with Hₐ: p \u003c 0.40 produces an observed z-statistic of +1.25. Which expression gives the p-value?","choices":["2P(Z ≥ 1.25)","P(Z ≤ −1.25)","P(Z ≥ 1.25)","P(Z ≤ 1.25)"],"answer":3,"explanation":"The alternative sets the left tail. Use the actual observed z of +1.25, so the area is about 0.8944. A result in the opposite direction supplies weak evidence for the stated alternative."},{"topic":"3.7.B","kind":"Conceptual","prompt":"In a test of H₀: p = 0.40 against Hₐ: p > 0.40 for adult support of a policy, the p-value is 0.07. Which interpretation and conclusion are valid at α = 0.05?","choices":["The chance that p = 0.40 is 0.07. The evidence is insufficient that adult support exceeds 40%.","If p = 0.40, the chance of a result at least as extreme in either tail is 0.07. The evidence shows that adult support exceeds 40%.","If p = 0.40, the probability of a result at least as far in the higher direction is 0.07. The evidence is insufficient that adult support exceeds 40%.","If p = 0.40, the chance of getting exactly the observed sample result is 0.07. The evidence establishes that adult support equals 40%."],"answer":2,"explanation":"A p-value assumes H₀ and counts the observed result and more extreme outcomes in the direction of Hₐ. Since 0.07 > 0.05, fail to reject H₀ and state insufficient evidence for the alternative."}]}</script>
+<script>
+'use strict';
+
+const forms = JSON.parse(document.querySelector('#exam-data').textContent);
+const main = document.querySelector('main');
+const dialog = document.querySelector('#confirmation');
+const announce = document.querySelector('#announce');
+const letters = ['A', 'B', 'C', 'D'];
+const units = ['Exploring data and collecting data', 'Probability and distributions', 'Inference for one proportion'];
+const storageKey = 'ap-stats-practice-2027-v1';
+const state = loadState();
+
+function formTitle(form) {
+  return form === 'D' ? 'Final Focus Drill' : `Practice Exam ${form}`;
+}
+
+function unitIndex(question) {
+  return Number(question.topic.charAt(0)) - 1;
+}
+
+function formTotals(form) {
+  const questions = forms[form];
+  return {
+    total: questions.length,
+    conceptual: questions.filter(question => question.kind === 'Conceptual').length,
+    byUnit: units.map((_, i) => questions.filter(question => unitIndex(question) === i).length)
+  };
+}
+let display = { view: 'home' };
+let dialogAction = null;
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+  } catch {
+    return {};
+  }
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    // Practice still works for the current session when browser storage is unavailable.
+  }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+}
+
+function start(form) {
+  state[form] = {
+    answers: Array(forms[form].length).fill(null),
+    flags: Array(forms[form].length).fill(false),
+    index: 0,
+    started: Date.now(),
+    finished: null
+  };
+  save();
+}
+
+function route() {
+  const match = location.hash.match(/^#exam-([abcd])$/);
+  if (!match) {
+    display = { view: 'home' };
+  } else {
+    const form = match[1].toUpperCase();
+    if (!state[form]) start(form);
+    display = { form, view: state[form].finished ? 'results' : 'question', filter: 'all' };
+  }
+  render(true);
+}
+
+function render(focus = false) {
+  const { form, view } = display;
+  main.innerHTML = view === 'home' ? renderHome() : renderExam(form, view);
+  drawChart();
+  updateClock();
+  if (focus) {
+    (main.querySelector('.question-title') || main.querySelector('h1'))?.focus();
+  }
+}
+
+function formProgress(form) {
+  const size = forms[form].length;
+  const attempt = state[form];
+  if (attempt?.finished) return { status: `${getScore(form).total}/${size} correct`, action: 'View results' };
+  if (attempt) return { status: `${answeredCount(attempt)} of ${size} answered`, action: 'Resume' };
+  return { status: `${size} questions`, action: form === 'D' ? 'Start drill' : 'Start exam' };
+}
+
+function renderHome() {
+  const focus = formProgress('D');
+  return `
+    <section class="hero">
+      <p class="scope">Units 1 through 3.7.B</p>
+      <h1 tabindex="-1">AP Statistics practice exams</h1>
+      <p>Take three full-length practice forms for your semester final. Get a score by unit and a worked explanation for every question.</p>
+    </section>
+    <section class="focus-card" aria-labelledby="focus-title">
+      <div><h2 id="focus-title">Final Focus Drill</h2>
+        <p>20 questions on the topics you flagged, including sampling bias, comparing sampling spread, binomial models, and one-proportion inference. Suggested time 25–30 minutes.</p>
+        ${state.D ? `<p>${focus.status}</p>` : ''}
+      </div>
+      <button class="btn primary" data-open="D" aria-label="${focus.action} Final Focus Drill">${focus.action}</button>
+    </section>
+    <section aria-labelledby="choose">
+      <h2 class="home-heading" id="choose">Choose an exam</h2>
+      <p class="home-info">Each form has 30 questions, with 18 conceptual and 12 calculation. Allow 45–55 minutes and have a calculator ready.</p>
+      <div class="forms">${['A','B','C'].map(form => {
+        const { status, action } = formProgress(form);
+        return `<article class="form-card"><h3>${formTitle(form)}</h3><p>${status}</p><button class="btn primary" data-open="${form}" aria-label="${action} ${form}">${action}</button></article>`;
+      }).join('')}</div>
+      <p class="legal-note">Answers stay hidden until you submit. Progress is saved in this browser.</p>
+    </section>`;
+}
+
+function renderExam(form, view) {
+  const attempt = state[form];
+  const question = forms[form][attempt.index];
+  const html = view === 'results' ? renderResults(form) : renderQuestion(form, question, view === 'review');
+  return `
+    <div class="exam-head">
+      <div><a class="back" href="#home">All exams</a><h1 tabindex="-1">${formTitle(form)}</h1></div>
+      <p class="stats" id="clock" aria-label="Elapsed time"></p>
+    </div>
+    <div class="layout">${html}${renderRail(form,view)}</div>`;
+}
+
+function renderQuestion(form, question, review) {
+  const attempt = state[form];
+  const index = attempt.index;
+  const answer = attempt.answers[index];
+  const status = !review ? '' : answer === question.answer ? 'Correct' : answer === null ? 'Unanswered' : 'Incorrect';
+  return `
+    <article class="panel">
+      <div class="q-meta">
+        <span>Question ${index + 1} of ${forms[form].length}</span>
+        ${review ? `<span>${status}</span>` : `<button class="btn ${attempt.flags[index] ? 'flag-active' : ''}" data-command="flag" aria-pressed="${attempt.flags[index]}">${attempt.flags[index] ? 'Flagged' : 'Flag for review'}</button>`}
+      </div>
+      ${review ? `<div class="review-filter" aria-label="Review filter">
+        <button class="btn" data-command="all" aria-pressed="${display.filter === 'all'}">All questions</button>
+        <button class="btn" data-command="missed" aria-pressed="${display.filter === 'missed'}"${!missedQuestions(form).length ? ' disabled' : ''}>Missed questions</button>
+      </div>` : ''}
+      ${question.figure ? renderFigure(question.figure) : ''}
+      <h2 id="question" class="question-title" tabindex="-1">${escapeHtml(question.prompt)}</h2>
+      <div class="choices" role="radiogroup" aria-labelledby="question">
+        ${question.choices.map((choice, i) => {
+          const tone = !review ? '' : i === question.answer ? 'good' : i === answer ? 'wrong' : '';
+          const badge = tone === 'good' ? (i === answer ? 'Correct · your answer' : 'Correct answer') : tone === 'wrong' ? 'Your answer' : '';
+          const order = answer === i || (answer === null && i === 0) ? 0 : -1;
+          return `<button class="choice ${tone}" data-choice="${i}" role="radio" aria-checked="${answer === i}" tabindex="${review ? -1 : order}" ${review ? 'disabled' : ''}><span class="letter">${letters[i]}</span><span class="choice-text">${escapeHtml(choice)}</span>${badge ? `<span class="answer-tag">${badge}</span>` : ''}</button>`;
+        }).join('')}
+      </div>
+      ${review ? `<div class="review-note"><strong>Topic ${escapeHtml(question.topic)} · ${question.kind}</strong><p>${escapeHtml(question.explanation)}</p></div>` : ''}
+      <div class="q-nav"><div class="first-actions">
+        <button class="btn" data-command="previous"${neighbor(form,-1) === null ? ' disabled' : ''}>Previous</button>
+        ${!review && answer !== null ? '<button class="btn quiet clear" data-command="clear">Clear answer</button>' : ''}
+        ${review ? '<button class="btn quiet" data-command="results">Score summary</button>' : ''}
+      </div>${neighbor(form,1) !== null ? '<button class="btn primary" data-command="next">Next question</button>' : review ? '' : '<button class="btn primary" data-command="submit">Submit exam</button>'}</div>
+    </article>`;
+}
+
+function renderRail(form, view) {
+  const attempt = state[form];
+  const count = answeredCount(attempt);
+  const finished = Boolean(attempt.finished);
+  const size = forms[form].length;
+  return `<aside class="rail" aria-labelledby="navigator">
+    <h2 id="navigator">Question navigator</h2>
+    <p>${finished ? `${getScore(form).total} of ${size} correct` : `${count} of ${size} answered`}</p>
+    <progress class="progress" value="${finished ? getScore(form).total : count}" max="${size}" aria-label="${finished ? 'Correct answers' : 'Questions answered'}"></progress>
+    <nav class="grid" aria-label="Jump to a question">${attempt.answers.map((answer, i) => {
+      const current = view !== 'results' && i === attempt.index;
+      const category = finished ? answer === forms[form][i].answer ? 'correct' : 'incorrect' : answer !== null ? 'answered' : '';
+      const label = answer === null ? 'unanswered' : category;
+      return `<button class="jump ${category} ${attempt.flags[i] ? 'flagged' : ''}" data-jump="${i}" ${current ? 'aria-current="true"' : ''} aria-label="Question ${i+1}, ${label}${attempt.flags[i] ? ', flagged' : ''}">${i+1}</button>`;
+    }).join('')}</nav>
+    ${!finished ? '<button class="btn primary rail-submit" data-command="submit">Submit exam</button><p class="rail-tip">Blue numbers are answered. A gold corner marks a flag.</p>' : '<p class="rail-tip">Red marks incorrect or unanswered questions.</p>'}
+  </aside>`;
+}
+
+function renderResults(form) {
+  const score = getScore(form);
+  const totals = formTotals(form);
+  const rows = units.map((unit, i) => [unit,`${score.byUnit[i]}/${totals.byUnit[i]}`]);
+  return `<section class="panel">
+    <h2 class="results-heading" tabindex="-1">Your score</h2>
+    <div class="lead-score">${score.total}/${totals.total}</div>
+    <p>${Math.round(score.total / totals.total * 100)}% correct · ${score.unanswered} unanswered</p>
+    <div class="summary"><div class="score"><strong>${score.conceptual}/${totals.conceptual}</strong><span>Conceptual</span></div>
+      <div class="score"><strong>${score.calculation}/${totals.total - totals.conceptual}</strong><span>Calculation</span></div>
+      <div class="score"><strong>${formatDuration(state[form].finished - state[form].started)}</strong><span>Elapsed time</span></div>
+    </div>
+    <table><caption>Score by unit</caption><thead><tr><th scope="col">Unit</th><th scope="col">Correct</th></tr></thead>
+      <tbody>${rows.map(([unit, value], i) => `<tr><th scope="row">${i+1}. ${unit}</th><td>${value}</td></tr>`).join('')}</tbody></table>
+    <div class="result-actions"><button class="btn primary" data-command="review">Review answers</button>
+    ${score.total < totals.total ? '<button class="btn" data-command="missed">Review missed questions</button>' : ''}
+    <button class="btn quiet" data-command="retake">Retake exam</button></div>
+  </section>`;
+}
+
+function renderFigure(figure) {
+  if (figure.kind === 'table') {
+    return `<figure><table><caption>${escapeHtml(figure.label)}</caption>
+      <thead><tr>${figure.rows[0].map(x => `<th scope="col">${escapeHtml(x)}</th>`).join('')}</tr></thead>
+      <tbody>${figure.rows.slice(1).map(row => `<tr><th scope="row">${escapeHtml(row[0])}</th>${row.slice(1).map(x => `<td>${escapeHtml(x)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></figure>`;
+  }
+  const values = figure.kind === 'box'
+    ? figure.groups.map((group, i) => `Group ${letters[i]}: ${group.join(', ')}`).join('. ')
+    : figure.counts.map((count, i) => `${figure.kind === 'dot' ? figure.values[i] : `${figure.values[i]} to ${figure.values[i+1]}`}: ${count}`).join(', ');
+  const chartName = { dot: 'Dotplot', hist: 'Histogram', box: 'Boxplots' }[figure.kind];
+  return `<figure><figcaption>${escapeHtml(figure.label)}</figcaption>
+    <canvas id="plot" width="490" height="${figure.kind === 'hist' ? 156 : 122}" role="img" aria-label="${chartName}: ${escapeHtml(values)}">${escapeHtml(values)}</canvas>
+    <details class="graph-details"><summary>View chart data</summary>${figure.kind === 'box' ? 'Minimum, Q1, median, Q3, and maximum. ' : ''}${escapeHtml(values)}</details></figure>`;
+}
+
+function drawChart() {
+  const chart = document.querySelector('#plot');
+  if (!chart) return;
+  const figure = forms[display.form][state[display.form].index].figure;
+  const w = Number(chart.getAttribute('width'));
+  const h = Number(chart.getAttribute('height'));
+  const scale = devicePixelRatio > 1 ? 2 : 1;
+  chart.width = w * scale;
+  chart.height = h * scale;
+  const ctx = chart.getContext('2d');
+  if (!ctx) return;
+  ctx.scale(scale,scale);
+  const axisY = h - 32;
+  const blue = '#194fa9';
+  const navy = '#14253a';
+  ctx.font = '15px system-ui';
+  function line(x,y,a,b,color = navy) {
+    ctx.strokeStyle = color;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(a,b); ctx.stroke();
+  }
+  function label(value,x,y) {
+    ctx.fillStyle = navy; ctx.fillText(value,x,y);
+  }
+  if (figure.kind === 'dot') {
+    const gap = (w - 76) / (figure.values.length - 1);
+    line(27,axisY,w-27,axisY);
+    ctx.textAlign = 'center';
+    figure.values.forEach((value,i) => {
+      const x = 38 + i*gap;
+      line(x,axisY,x,axisY+5);
+      label(value,x,axisY+22);
+      ctx.fillStyle = blue;
+      for (let j=0;j<figure.counts[i];j++) {
+        ctx.beginPath(); ctx.arc(x,axisY - 12 - 12*j,4.25,0,Math.PI*2); ctx.fill();
+      }
+    });
+  } else if (figure.kind === 'hist') {
+    const gap = (w - 80)/figure.counts.length;
+    [0,5,10,15,20].forEach(tick => {
+      const y = axisY - tick*4.6;
+      ctx.textAlign = 'right';
+      label(tick,35,y+5);
+      line(41,y,w-37,y,'#cbd9ed');
+    });
+    ctx.textAlign = 'center';
+    figure.counts.forEach((count,i) => {
+      ctx.fillStyle = blue;
+      ctx.fillRect(42 + i*gap,axisY-count*4.6,gap-1,count*4.6);
+    });
+    line(42,axisY,w-38,axisY);
+    figure.values.forEach((value,i) => label(value,42 + i*gap,axisY+22));
+  } else {
+    const x = value => 81 + (value - 4)*(w - 120)/26;
+    figure.groups.forEach(([lo,q1,mid,q3,hi],i) => {
+      const y = 22 + i*32;
+      ctx.textAlign = 'left'; label(`Group ${letters[i]}`,4,y+4);
+      line(x(lo),y,x(hi),y,blue);
+      line(x(lo),y-7,x(lo),y+7,blue);
+      line(x(hi),y-7,x(hi),y+7,blue);
+      ctx.fillStyle = '#dceaff';
+      ctx.fillRect(x(q1),y-10,x(q3)-x(q1),20);
+      ctx.strokeStyle = blue;
+      ctx.strokeRect(x(q1),y-10,x(q3)-x(q1),20);
+      line(x(mid),y-10,x(mid),y+10,blue);
+    });
+    line(x(4),axisY,x(30),axisY);
+    ctx.textAlign = 'center';
+    for (let tick=4;tick<=30;tick+=2) {
+      line(x(tick),axisY,x(tick),axisY+4);
+      label(tick,x(tick),axisY+19);
+    }
+  }
+}
+
+function answeredCount(attempt) {
+  return attempt.answers.filter(answer => answer !== null).length;
+}
+
+function missedQuestions(form) {
+  return forms[form].flatMap((question, index) => state[form].answers[index] === question.answer ? [] : [index]);
+}
+
+function getScore(form) {
+  const score = { total: 0, conceptual: 0, calculation: 0, unanswered: 0, byUnit: [0,0,0] };
+  forms[form].forEach((question, index) => {
+    const answer = state[form].answers[index];
+    if (answer === null) score.unanswered++;
+    if (answer !== question.answer) return;
+    score.total++;
+    score[question.kind.toLowerCase()]++;
+    score.byUnit[unitIndex(question)]++;
+  });
+  return score;
+}
+
+function neighbor(form, step) {
+  const current = state[form].index;
+  if (display.view === 'review' && display.filter === 'missed') {
+    const missed = missedQuestions(form);
+    const candidates = step > 0 ? missed : [...missed].reverse();
+    return candidates.find(index => step > 0 ? index > current : index < current) ?? null;
+  }
+  const target = current + step;
+  return target >= 0 && target < forms[form].length ? target : null;
+}
+
+function formatDuration(milliseconds) {
+  const seconds = Math.max(0,Math.floor(milliseconds / 1000));
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`;
+}
+
+function updateClock() {
+  const clock = document.querySelector('#clock');
+  if (!clock) return;
+  const attempt = state[display.form];
+  clock.textContent = `Elapsed ${formatDuration((attempt.finished || Date.now()) - attempt.started)}`;
+}
+
+function confirmAction(title,message,action,callback) {
+  document.querySelector('#confirm-title').textContent = title;
+  document.querySelector('#confirm-message').textContent = message;
+  document.querySelector('#confirm-action').textContent = action;
+  dialog.returnValue = 'cancel';
+  dialogAction = callback;
+  dialog.showModal();
+}
+
+dialog.addEventListener('close', () => {
+  const action = dialogAction;
+  dialogAction = null;
+  if (dialog.returnValue === 'accept') action?.();
+});
+
+function setAnswer(index) {
+  const attempt = state[display.form];
+  attempt.answers[attempt.index] = index;
+  save();
+  render();
+  main.querySelector(index === null ? '[data-choice="0"]' : `[data-choice="${index}"]`)?.focus();
+  announce.textContent = index === null ? 'Answer cleared.' : `Option ${letters[index]} selected.`;
+}
+
+function jump(index) {
+  if (index === null || index === undefined) return;
+  state[display.form].index = index;
+  save();
+  render(true);
+}
+
+function review(filter, index) {
+  display.view = 'review';
+  display.filter = filter;
+  jump(index);
+}
+
+main.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const action = button.dataset.command;
+  if (button.dataset.open) {
+    location.hash = `exam-${button.dataset.open.toLowerCase()}`;
+    return;
+  }
+  const { form, view } = display;
+  const attempt = state[form];
+  if (!attempt) return;
+  if (button.dataset.choice !== undefined && !attempt.finished) {
+    setAnswer(Number(button.dataset.choice));
+  } else if (button.dataset.jump !== undefined) {
+    const index = Number(button.dataset.jump);
+    if (attempt.finished) review('all',index);
+    else jump(index);
+  } else if (action === 'previous' || action === 'next') {
+    jump(neighbor(form,action === 'next' ? 1 : -1));
+  } else if (action === 'flag' && !attempt.finished) {
+    attempt.flags[attempt.index] = !attempt.flags[attempt.index];
+    save();
+    render();
+    main.querySelector('[data-command="flag"]')?.focus();
+  } else if (action === 'clear' && !attempt.finished) {
+    setAnswer(null);
+  } else if (action === 'submit' && !attempt.finished) {
+    const size = forms[form].length;
+    const left = size - answeredCount(attempt);
+    const message = left ? `You have ${left} unanswered ${left === 1 ? 'question' : 'questions'}. Submit to see your score and explanations.` : `You answered all ${size} questions. Submit to see your score and explanations.`;
+    confirmAction('Submit exam?',message,'Submit exam',() => {
+      attempt.finished = Date.now();
+      save();
+      display.view = 'results';
+      render(true);
+    });
+  } else if (action === 'retake' && attempt.finished) {
+    confirmAction('Start a new attempt?','This will clear your answers and score for this exam.','Start new attempt',() => {
+      start(form);
+      display.view = 'question';
+      render(true);
+    });
+  } else if (action === 'results') {
+    display.view = 'results';
+    render(true);
+  } else if (action === 'review' || action === 'all') {
+    review('all',view === 'results' ? 0 : attempt.index);
+  } else if (action === 'missed') {
+    const missed = missedQuestions(form);
+    review('missed',view === 'review' && missed.includes(attempt.index) ? attempt.index : missed[0]);
+  }
+});
+
+main.addEventListener('keydown', event => {
+  const choice = event.target.closest('[data-choice]');
+  if (!choice || display.view !== 'question') return;
+  const movement = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+  const step = movement[event.key];
+  if (step === undefined) return;
+  event.preventDefault();
+  setAnswer((Number(choice.dataset.choice) + step + 4) % 4);
+});
+
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  main.focus();
+  main.scrollIntoView();
+});
+window.addEventListener('hashchange', route);
+setInterval(updateClock,1000);
+route();
+
+</script>
+</body>
+</html>
